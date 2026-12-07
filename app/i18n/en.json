@@ -43,5 +43,20 @@
   "back_to_report": "Back to building report",
   "next_steps": "If repairs are not made, you can call 311 or contact a tenant legal-aid organization.",
   "not_found": "We couldn't find that address. Try adding the borough.",
-  "disclaimer": "Uses public data from HPD and 311 and may not be real-time. Not affiliated with NYC, HPD, or 311. This is not legal advice."
+  "disclaimer": "Uses public data from HPD and 311 and may not be real-time. Not affiliated with NYC, HPD, or 311. This is not legal advice.",
+  "chat_title": "Ask about your building",
+  "chat_log_label": "Conversation",
+  "chat_assistant": "Assistant",
+  "chat_you": "You",
+  "chat_welcome": "Hi! I can explain the violations in this building, tell you which repairs are overdue, and help you write a letter to your landlord. What would you like to know?",
+  "chat_input_label": "Your question",
+  "chat_placeholder": "e.g. What does Class C mean?",
+  "chat_send": "Send",
+  "chat_note": "Answers use public HPD and 311 data. This is not legal advice.",
+  "chat_thinking": "Thinking…",
+  "ask_about_this": "Ask about this",
+  "ask_assistant": "Ask the assistant",
+  "chat_prefill_violation": "What does violation #{id} mean, and what can I do about it?",
+  "chat_error_timeout": "Sorry, that took too long. Please try again.",
+  "chat_error_unavailable": "Sorry, the assistant isn't available right now. Please try again later, or call 311."
 }

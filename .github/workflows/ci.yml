@@ -40,5 +40,7 @@ jobs:
         run: |
           uvicorn app.main:app --port 8000 &
           sleep 5
+      - name: Install ChromeDriver matching the runner's Chrome
+        uses: nanasess/setup-chromedriver@v2
       - name: axe accessibility check
-        run: npx --yes @axe-core/cli http://localhost:8000 --exit
+        run: npx --yes @axe-core/cli http://localhost:8000 --exit --chromedriver-path "$(which chromedriver)"

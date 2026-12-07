@@ -38,7 +38,10 @@
         {% if st == 'overdue' %} · <strong>{{ t('days_overdue').replace('{n}', r.eval.days_overdue|string) }}</strong>{% endif %}
       </p>
       {% endif %}
-      <a class="card-action" href="{{ r.letter_url }}">{{ t('draft_about_this') }}</a>
+      <div class="card-actions">
+        <a class="card-action" href="{{ r.chat_url }}">{{ t('ask_about_this') }}</a>
+        <a class="card-action" href="{{ r.letter_url }}">{{ t('draft_about_this') }}</a>
+      </div>
     </li>
     {% endfor %}
   </ul>
@@ -62,6 +65,13 @@
   <p>{{ t('no_complaints') }}</p>
   {% endif %}
 </section>
+
+<a class="chat-fab" href="{{ chat_url }}">
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+  </svg>
+  <span>{{ t('ask_assistant') }}</span>
+</a>
 
 <details class="ids">
   <summary>{{ t('building_ids') }}</summary>

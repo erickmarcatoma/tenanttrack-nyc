@@ -32,3 +32,14 @@ document.addEventListener("click", async (event) => {
     URL.revokeObjectURL(link.href);
   }
 });
+
+// Chat: clear the box and keep focus there after each reply.
+document.addEventListener("htmx:afterRequest", (event) => {
+  const form = event.target.closest && event.target.closest("#chat-form");
+  if (!form || !event.detail.successful) return;
+  const input = form.querySelector("[name=message]");
+  input.value = "";
+  input.focus();
+  const log = document.getElementById("chat-log");
+  if (log && log.lastElementChild) log.lastElementChild.scrollIntoView({ block: "nearest" });
+});
