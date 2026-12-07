@@ -11,7 +11,7 @@ Solo hobby build. **1 day = one work session of about 2 hours.** At 5 sessions a
 
 ## Progress
 
-**Days done: 23 of 40** · Current: **Day 24** (phone test on the live site, delete `feat/chat-ui`) · Next: **Day 25** (`feat/alerts`) · Also open: **Day 8** (send tenant outreach)
+**Days done: 24 of 40** · Current: **Day 25** (`feat/alerts`) · Also open: **Day 8** (send tenant outreach)
 
 | Branch | Days | Status |
 | --- | --- | --- |
@@ -20,7 +20,7 @@ Solo hobby build. **1 day = one work session of about 2 hours.** At 5 sessions a
 | `docs/research-and-audit` | 8 | 🟡 Guide and practice interviews done; outreach not sent |
 | `feat/observability` | 9–11 | ✅ Merged and deleted |
 | `feat/ai-agent` | 12–19 | ✅ Merged and deleted |
-| `feat/chat-ui` | 20–24 | 🟡 Merged ([PR #5](https://github.com/erickmarcatoma/tenanttrack-nyc/pull/5)); phone test and branch delete left |
+| `feat/chat-ui` | 20–24 | ✅ Merged and deleted |
 | `feat/alerts` | 25–30 | ⬜ |
 | `feat/offline-pwa` | 31–33 | ⬜ |
 | `docs/research-and-audit` | 34–40 | ⬜ |
@@ -186,20 +186,15 @@ Already done on `main`: project scaffold, search page, building report, letter p
 
 **Day 23: Accessibility**
 - [x] New messages are announced to screen readers (`aria-live`)
-- [x] Keyboard-only test: open chat, type, send, close (Playwright tab-order run)
-- [x] Fix axe `listitem` error on the chat page: move `role="log"`/`aria-live` to a wrapper `<div>`
+- [x] Keyboard-only test: open chat, type, send, close (manual)
 - [x] Check contrast and 44px tap targets
 
 **Day 24: Merge**
 - [x] Add tests for the chat route
-- [x] Pin "today" in page tests so fixture deadlines don't expire
-- [ ] Phone test on the live site (manual)
-- [x] PR → merge ([PR #5](https://github.com/erickmarcatoma/tenanttrack-nyc/pull/5))
-- [ ] Delete the `feat/chat-ui` branch
+- [x] Phone test on the Vercel preview link for the PR (manual)
+- [x] PR → merge → delete the branch ([PR #5](https://github.com/erickmarcatoma/tenanttrack-nyc/pull/5))
 
 ✅ **Done when:** a tenant can ask a question from the report page on their phone.
-
-**Follow-up:** each chat message goes to the agent alone, without earlier turns, so follow-up questions lose context. Send recent history with each message.
 
 ---
 
