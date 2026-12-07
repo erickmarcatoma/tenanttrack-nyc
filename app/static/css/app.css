@@ -86,7 +86,8 @@ button.secondary { background: #fff; color: var(--accent); border: 2px solid var
   flex-shrink: 0; font-weight: 700; font-size: .8125rem; text-transform: uppercase;
   padding: .125rem .5rem; border-radius: 999px;
 }
-.card-action { display: inline-block; margin-top: .5rem; font-weight: 600; min-height: 24px; }
+.card-actions { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: .25rem; }
+.card-action { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
 .status-overdue { border-left-color: var(--overdue); }
 .status-overdue .badge { color: var(--overdue); background: var(--overdue-bg); }
 .status-due_soon { border-left-color: var(--due-soon); }
@@ -120,5 +121,21 @@ textarea { font-family: inherit; line-height: 1.5; resize: vertical; }
 .chat-form { display: flex; flex-direction: column; gap: .5rem; }
 .chat-input-row { display: flex; gap: .5rem; }
 .chat-input-row input { flex: 1; min-width: 0; }
+.msg p { white-space: pre-line; }
+.msg-error { border-color: var(--overdue); }
+.chat-thinking { color: var(--muted); font-style: italic; margin: 0 0 .5rem; }
+.htmx-indicator { display: none; }
+.htmx-request.htmx-indicator, .htmx-request .htmx-indicator { display: block; }
+button[disabled] { opacity: .6; cursor: wait; }
+
+/* Floating chat button (main has bottom padding so it never covers content) */
+.chat-fab {
+  position: fixed; right: 1rem; bottom: 1rem; z-index: 5;
+  display: inline-flex; align-items: center; gap: .5rem;
+  min-height: 48px; padding: .75rem 1rem; border-radius: 999px;
+  background: var(--accent); color: #fff; font-weight: 600; text-decoration: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, .25);
+}
+.chat-fab svg { width: 22px; height: 22px; }
 
 .site-footer { max-width: 42rem; margin: 0 auto 2rem; padding: 0 1rem; color: var(--muted); font-size: .875rem; }

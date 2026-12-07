@@ -52,5 +52,11 @@
   "chat_input_label": "Su pregunta",
   "chat_placeholder": "p. ej. ¿Qué significa Clase C?",
   "chat_send": "Enviar",
-  "chat_note": "Las respuestas usan datos públicos de HPD y 311. Esto no es asesoría legal."
+  "chat_note": "Las respuestas usan datos públicos de HPD y 311. Esto no es asesoría legal.",
+  "chat_thinking": "Pensando…",
+  "ask_about_this": "Preguntar sobre esto",
+  "ask_assistant": "Preguntar al asistente",
+  "chat_prefill_violation": "¿Qué significa la violación n.º {id} y qué puedo hacer al respecto?",
+  "chat_error_timeout": "Lo sentimos, tardó demasiado. Intente de nuevo.",
+  "chat_error_unavailable": "Lo sentimos, el asistente no está disponible ahora. Intente más tarde o llame al 311."
 }

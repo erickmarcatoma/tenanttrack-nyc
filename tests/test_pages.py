@@ -93,3 +93,110 @@ def test_chat_page_in_spanish(client):
 
 def test_chat_page_rejects_invalid_bin(client):
     assert client.get("/building/abc/chat").status_code == 422
+
+
+@pytest.fixture
+def fake_agent(monkeypatch):
+    """Replace the Gemini agent with a canned answer and record what it was asked."""
+    from app.agent.agent import Agent
+
+    calls = []
+
+    async def fake_run(self, message, bin_=None):
+        calls.append({"message": message, "bin": bin_, "lang": self.lang})
+        return "Class C means immediately hazardous.\nIt must be fixed within 24 hours."
+
+    monkeypatch.setattr(Agent, "run", fake_run)
+    return calls
+
+
+def test_chat_htmx_post_returns_only_new_messages(client, fake_agent):
+    resp = client.post(
+        "/building/3000001/chat",
+        data={"message": "What does Class C mean?", "lang": "en"},
+        headers={"HX-Request": "true"},
+    )
+    assert resp.status_code == 200
+    html = resp.text
+    assert "<html" not in html  # fragment, not a full page
+    assert 'class="msg msg-user"' in html and "What does Class C mean?" in html
+    assert 'class="msg msg-assistant"' in html and "immediately hazardous" in html
+    assert fake_agent == [{"message": "What does Class C mean?", "bin": "3000001", "lang": "en"}]
+
+
+def test_chat_plain_post_returns_full_page(client, fake_agent):
+    """Works without JavaScript: a normal form post re-renders the page with the reply."""
+    resp = client.post(
+        "/building/3000001/chat",
+        data={"message": "¿Qué significa Clase C?", "lang": "es", "bbl": "3012340001"},
+    )
+    assert resp.status_code == 200
+    assert "<html" in resp.text
+    assert "Pregunte sobre su edificio" in resp.text
+    assert "immediately hazardous" in resp.text
+    assert fake_agent[0]["lang"] == "es"
+
+
+def test_chat_escapes_user_html(client, fake_agent):
+    resp = client.post(
+        "/building/3000001/chat",
+        data={"message": "<script>alert(1)</script>"},
+        headers={"HX-Request": "true"},
+    )
+    assert "<script>alert(1)</script>" not in resp.text
+    assert "&lt;script&gt;" in resp.text
+
+
+def test_chat_shows_friendly_error_when_agent_unavailable(client, monkeypatch):
+    from app.agent.agent import Agent
+
+    async def broken_run(self, message, bin_=None):
+        raise RuntimeError("LLM_API_KEY is not set")
+
+    monkeypatch.setattr(Agent, "run", broken_run)
+    resp = client.post(
+        "/building/3000001/chat", data={"message": "Hi"}, headers={"HX-Request": "true"}
+    )
+    assert resp.status_code == 200
+    assert "msg-error" in resp.text
+    assert "isn&#39;t available right now" in resp.text
+    assert "LLM_API_KEY" not in resp.text  # internal details stay in the logs
+
+
+def test_chat_shows_friendly_error_on_timeout(client, monkeypatch):
+    import httpx
+
+    from app.agent.agent import Agent
+
+    async def slow_run(self, message, bin_=None):
+        raise httpx.ReadTimeout("timed out")
+
+    monkeypatch.setattr(Agent, "run", slow_run)
+    resp = client.post(
+        "/building/3000001/chat",
+        data={"message": "Hi", "lang": "es"},
+        headers={"HX-Request": "true"},
+    )
+    assert "tardó demasiado" in resp.text
+
+
+def test_chat_rejects_empty_and_too_long_messages(client, fake_agent):
+    assert client.post("/building/3000001/chat", data={"message": "   "}).status_code == 422
+    assert client.post("/building/3000001/chat", data={"message": "x" * 2001}).status_code == 422
+    assert fake_agent == []
+
+
+def test_chat_prefills_question_about_a_violation(client):
+    html = client.get("/building/3000001/chat", params={"violation": "15001001"}).text
+    assert 'value="What does violation #15001001 mean, and what can I do about it?"' in html
+
+
+def test_report_links_to_chat(client):
+    html = client.get(
+        "/building/3000001", params={"bbl": "3012340001", "address": "123 Sample St"}
+    ).text
+    assert 'class="chat-fab"' in html
+    assert "Ask the assistant" in html
+    assert "Ask about this" in html
+    assert "/building/3000001/chat?bbl=3012340001&amp;address=123+Sample+St&amp;lang=en" in html
+    assert "violation=15001001" in html

@@ -10,16 +10,21 @@
     <span class="msg-author">{{ t('chat_assistant') }}</span>
     <p>{{ t('chat_welcome') }}</p>
   </li>
+  {% include "_chat_messages.html" %}
 </ol>
 
-<form class="chat-form" id="chat-form" action="/building/{{ bin }}/chat" method="post">
+<p id="chat-thinking" class="chat-thinking htmx-indicator" role="status">{{ t('chat_thinking') }}</p>
+
+<form class="chat-form" id="chat-form" action="/building/{{ bin }}/chat" method="post"
+      hx-post="/building/{{ bin }}/chat" hx-target="#chat-log" hx-swap="beforeend"
+      hx-indicator="#chat-thinking" hx-disabled-elt="find button">
   <input type="hidden" name="lang" value="{{ lang }}">
   {% if bbl %}<input type="hidden" name="bbl" value="{{ bbl }}">{% endif %}
   <input type="hidden" name="address" value="{{ address }}">
   <label for="chat-message">{{ t('chat_input_label') }}</label>
   <div class="chat-input-row">
     <input id="chat-message" name="message" type="text" required maxlength="2000"
-           autocomplete="off" placeholder="{{ t('chat_placeholder') }}">
+           autocomplete="off" placeholder="{{ t('chat_placeholder') }}" value="{{ prefill }}">
     <button type="submit">{{ t('chat_send') }}</button>
   </div>
 </form>

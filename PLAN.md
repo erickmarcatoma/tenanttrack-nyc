@@ -11,7 +11,7 @@ Solo hobby build. **1 day = one work session of about 2 hours.** At 5 sessions a
 
 ## Progress
 
-**Days done: 19 of 40** · Current: **Day 21** (HTMX messages on `feat/chat-ui`) · Also open: **Day 8** (send tenant outreach)
+**Days done: 19 of 40** · Current: **Day 23–24** (manual tests, then merge `feat/chat-ui`) · Also open: **Day 8** (send tenant outreach)
 
 | Branch | Days | Status |
 | --- | --- | --- |
@@ -20,7 +20,7 @@ Solo hobby build. **1 day = one work session of about 2 hours.** At 5 sessions a
 | `docs/research-and-audit` | 8 | 🟡 Guide and practice interviews done; outreach not sent |
 | `feat/observability` | 9–11 | ✅ Merged and deleted |
 | `feat/ai-agent` | 12–19 | ✅ Merged and deleted |
-| `feat/chat-ui` | 20–24 | 🟡 Day 20 done |
+| `feat/chat-ui` | 20–24 | 🟡 Code done; manual tests and PR left |
 | `feat/alerts` | 25–30 | ⬜ |
 | `feat/offline-pwa` | 31–33 | ⬜ |
 | `docs/research-and-audit` | 34–40 | ⬜ |
@@ -176,21 +176,22 @@ Already done on `main`: project scaffold, search page, building report, letter p
 - [x] Add a route `GET /building/{bin}/chat`
 
 **Day 21: Make it work with HTMX**
-- [ ] Send messages with HTMX and add the reply to the list without a page reload
-- [ ] Show a "thinking…" state while waiting
+- [x] Send messages with HTMX and add the reply to the list without a page reload (also works without JavaScript as a normal form post)
+- [x] Show a "thinking…" state while waiting
+- [x] Show a friendly message (not an error page) when the assistant times out or is unavailable
 
 **Day 22: Chat button**
-- [ ] Add a floating chat button on the report page (bottom right)
-- [ ] Add "Ask about this" on each violation card to open chat with that violation
+- [x] Add a floating chat button on the report page (bottom right)
+- [x] Add "Ask about this" on each violation card to open chat with that violation
 
 **Day 23: Accessibility**
-- [ ] New messages are announced to screen readers (`aria-live`)
-- [ ] Keyboard-only test: open chat, type, send, close
-- [ ] Check contrast and 44px tap targets
+- [x] New messages are announced to screen readers (`aria-live`)
+- [ ] Keyboard-only test: open chat, type, send, close (manual)
+- [x] Check contrast and 44px tap targets
 
 **Day 24: Merge**
-- [ ] Add tests for the chat route
-- [ ] Phone test on the live site
+- [x] Add tests for the chat route
+- [ ] Phone test on the Vercel preview link for the PR (manual)
 - [ ] PR → merge → delete the branch
 
 ✅ **Done when:** a tenant can ask a question from the report page on their phone.

@@ -52,5 +52,11 @@
   "chat_input_label": "Your question",
   "chat_placeholder": "e.g. What does Class C mean?",
   "chat_send": "Send",
-  "chat_note": "Answers use public HPD and 311 data. This is not legal advice."
+  "chat_note": "Answers use public HPD and 311 data. This is not legal advice.",
+  "chat_thinking": "Thinking…",
+  "ask_about_this": "Ask about this",
+  "ask_assistant": "Ask the assistant",
+  "chat_prefill_violation": "What does violation #{id} mean, and what can I do about it?",
+  "chat_error_timeout": "Sorry, that took too long. Please try again.",
+  "chat_error_unavailable": "Sorry, the assistant isn't available right now. Please try again later, or call 311."
 }
