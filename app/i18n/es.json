@@ -43,5 +43,14 @@
   "back_to_report": "Volver al informe del edificio",
   "next_steps": "Si no se hacen las reparaciones, puede llamar al 311 o contactar una organización de asistencia legal para inquilinos.",
   "not_found": "No encontramos esa dirección. Intente agregar el condado.",
-  "disclaimer": "Usa datos públicos de HPD y 311 que pueden no estar al día. No afiliado con NYC, HPD ni 311. Esto no es asesoría legal."
+  "disclaimer": "Usa datos públicos de HPD y 311 que pueden no estar al día. No afiliado con NYC, HPD ni 311. Esto no es asesoría legal.",
+  "chat_title": "Pregunte sobre su edificio",
+  "chat_log_label": "Conversación",
+  "chat_assistant": "Asistente",
+  "chat_you": "Usted",
+  "chat_welcome": "¡Hola! Puedo explicarle las violaciones de este edificio, decirle qué reparaciones están vencidas y ayudarle a escribir una carta a su arrendador. ¿Qué le gustaría saber?",
+  "chat_input_label": "Su pregunta",
+  "chat_placeholder": "p. ej. ¿Qué significa Clase C?",
+  "chat_send": "Enviar",
+  "chat_note": "Las respuestas usan datos públicos de HPD y 311. Esto no es asesoría legal."
 }

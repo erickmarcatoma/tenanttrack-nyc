@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}{{ t('chat_title') }} · {{ t('app_name') }}{% endblock %}
+{% block content %}
+<p><a href="{{ report_url }}">← {{ t('back_to_report') }}</a></p>
+<h1>{{ t('chat_title') }}</h1>
+<p class="lead">{{ address or (t('building') ~ ' ' ~ bin) }}</p>
+
+<ol class="chat-log" id="chat-log" role="log" aria-live="polite" aria-label="{{ t('chat_log_label') }}">
+  <li class="msg msg-assistant">
+    <span class="msg-author">{{ t('chat_assistant') }}</span>
+    <p>{{ t('chat_welcome') }}</p>
+  </li>
+</ol>
+
+<form class="chat-form" id="chat-form" action="/building/{{ bin }}/chat" method="post">
+  <input type="hidden" name="lang" value="{{ lang }}">
+  {% if bbl %}<input type="hidden" name="bbl" value="{{ bbl }}">{% endif %}
+  <input type="hidden" name="address" value="{{ address }}">
+  <label for="chat-message">{{ t('chat_input_label') }}</label>
+  <div class="chat-input-row">
+    <input id="chat-message" name="message" type="text" required maxlength="2000"
+           autocomplete="off" placeholder="{{ t('chat_placeholder') }}">
+    <button type="submit">{{ t('chat_send') }}</button>
+  </div>
+</form>
+
+<p class="details">{{ t('chat_note') }}</p>
+{% endblock %}

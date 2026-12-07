@@ -109,4 +109,16 @@ textarea { font-family: inherit; line-height: 1.5; resize: vertical; }
 .letter-actions button { flex: 1; }
 .next-steps { margin-top: 1.5rem; padding: 1rem; background: var(--surface); border-radius: 8px; }
 
+/* Chat page */
+.chat-log { list-style: none; padding: 0; margin: 1rem 0; display: flex; flex-direction: column; gap: .75rem; }
+.msg { max-width: 85%; padding: .75rem 1rem; border-radius: 12px; }
+.msg p { margin: 0; }
+.msg-author { display: block; font-size: .8125rem; font-weight: 700; margin-bottom: .25rem; }
+.msg-assistant { align-self: flex-start; background: var(--surface); border: 1px solid var(--border); }
+.msg-assistant .msg-author { color: var(--muted); }
+.msg-user { align-self: flex-end; background: var(--accent); color: #fff; }
+.chat-form { display: flex; flex-direction: column; gap: .5rem; }
+.chat-input-row { display: flex; gap: .5rem; }
+.chat-input-row input { flex: 1; min-width: 0; }
+
 .site-footer { max-width: 42rem; margin: 0 auto 2rem; padding: 0 1rem; color: var(--muted); font-size: .875rem; }

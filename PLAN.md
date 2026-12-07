@@ -11,16 +11,16 @@ Solo hobby build. **1 day = one work session of about 2 hours.** At 5 sessions a
 
 ## Progress
 
-**Days done: 17 of 40** · Current: **Day 19** (merge `feat/ai-agent`) · Also open: **Day 8** (send tenant outreach) · Next: **Day 20** (`feat/chat-ui`)
+**Days done: 19 of 40** · Current: **Day 21** (HTMX messages on `feat/chat-ui`) · Also open: **Day 8** (send tenant outreach)
 
 | Branch | Days | Status |
 | --- | --- | --- |
 | `feat/rules-verify` | 1–4 | ✅ Merged and deleted |
 | `chore/deploy` | 5–7 | ✅ Merged and deleted |
 | `docs/research-and-audit` | 8 | 🟡 Guide and practice interviews done; outreach not sent |
-| `feat/observability` | 9–11 | ✅ Merged (delete branch) |
-| `feat/ai-agent` | 12–19 | 🟡 Days 12–18 done; PR open |
-| `feat/chat-ui` | 20–24 | ⬜ |
+| `feat/observability` | 9–11 | ✅ Merged and deleted |
+| `feat/ai-agent` | 12–19 | ✅ Merged and deleted |
+| `feat/chat-ui` | 20–24 | 🟡 Day 20 done |
 | `feat/alerts` | 25–30 | ⬜ |
 | `feat/offline-pwa` | 31–33 | ⬜ |
 | `docs/research-and-audit` | 34–40 | ⬜ |
@@ -162,7 +162,7 @@ Already done on `main`: project scaffold, search page, building report, letter p
 
 **Day 19: Merge**
 - [x] Update `docs/architecture.md` with the agent flow
-- [ ] PR → merge → delete the branch
+- [x] PR → merge → delete the branch ([PR #4](https://github.com/erickmarcatoma/tenanttrack-nyc/pull/4))
 
 ✅ **Done when:** the agent answers correctly in English and Spanish using only tool data.
 
@@ -171,8 +171,9 @@ Already done on `main`: project scaffold, search page, building report, letter p
 ## Week 5: `feat/chat-ui`
 
 **Day 20: Chat page**
-- [ ] Add a `chat.html` template: message list, input box, send button
-- [ ] Add a route `GET /building/{bin}/chat`
+- [x] Fix the CI accessibility check: install a matching ChromeDriver (`nanasess/setup-chromedriver@v2`) and pass `--chromedriver-path` to axe
+- [x] Add a `chat.html` template: message list, input box, send button
+- [x] Add a route `GET /building/{bin}/chat`
 
 **Day 21: Make it work with HTMX**
 - [ ] Send messages with HTMX and add the reply to the list without a page reload

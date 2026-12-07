@@ -67,3 +67,29 @@ def test_letter_page(client):
 def test_letter_rejects_bad_violation_id(client):
     resp = client.get("/building/3000001/letter", params={"violation": "abc"})
     assert resp.status_code == 422
+
+
+def test_chat_page_renders(client):
+    resp = client.get(
+        "/building/3000001/chat", params={"bbl": "3012340001", "address": "123 Sample St"}
+    )
+    assert resp.status_code == 200
+    html = resp.text
+    assert "Ask about your building" in html
+    assert "123 Sample St" in html
+    assert 'role="log"' in html and 'aria-live="polite"' in html
+    assert '<label for="chat-message">Your question</label>' in html
+    assert 'name="message"' in html
+    assert "Send" in html
+    # Back link keeps the building context.
+    assert "/building/3000001?bbl=3012340001&amp;address=123+Sample+St" in html
+
+
+def test_chat_page_in_spanish(client):
+    html = client.get("/building/3000001/chat", params={"lang": "es"}).text
+    assert "Pregunte sobre su edificio" in html
+    assert "Enviar" in html
+
+
+def test_chat_page_rejects_invalid_bin(client):
+    assert client.get("/building/abc/chat").status_code == 422

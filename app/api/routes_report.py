@@ -138,3 +138,26 @@ async def letter_page(
             "report_url": report_url(bin_, bbl, address, lang),
         },
     )
+
+
+@router.get("/building/{bin_}/chat", response_class=HTMLResponse)
+def chat_page(
+    request: Request,
+    bin_: str = BIN,
+    bbl: str | None = Query(None, pattern=r"^\d{10}$"),
+    address: str = Query("", max_length=200),
+    lang: str = "en",
+):
+    lang = normalize(lang)
+    return templates.TemplateResponse(
+        request,
+        "chat.html",
+        {
+            "lang": lang,
+            "t": translator(lang),
+            "bin": bin_,
+            "bbl": bbl,
+            "address": address,
+            "report_url": report_url(bin_, bbl, address, lang),
+        },
+    )
