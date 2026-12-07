@@ -1,16 +1,29 @@
 """Page tests with the Open Data clients stubbed out."""
 
+from datetime import date
+
 import pytest
 from fastapi.testclient import TestClient
 
 from app.data import hpd_client, nyc311_client
 from app.data.cache import cache
 from app.main import app
+from app.rules import overdue
+
+# Fixture dates are real calendar dates, so pin "today" to keep the overdue counts stable.
+FIXED_TODAY = date(2026, 11, 2)
+
+
+class _FixedDate(date):
+    @classmethod
+    def today(cls):
+        return FIXED_TODAY
 
 
 @pytest.fixture
 def client(monkeypatch, hpd_rows, complaint_rows):
     cache.clear()
+    monkeypatch.setattr(overdue, "date", _FixedDate)
 
     async def fake_violations(bin_, limit=500):
         return hpd_client.parse_violations(hpd_rows)
