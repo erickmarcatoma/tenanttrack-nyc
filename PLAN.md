@@ -11,7 +11,7 @@ Solo hobby build. **1 day = one work session of about 2 hours.** At 5 sessions a
 
 ## Progress
 
-**Days done: 19 of 40** · Current: **Day 23–24** (manual tests, then merge `feat/chat-ui`) · Also open: **Day 8** (send tenant outreach)
+**Days done: 24 of 40** · Current: **Day 25** (start `feat/alerts`) · Also open: **Day 8** (send tenant outreach)
 
 | Branch | Days | Status |
 | --- | --- | --- |
@@ -20,7 +20,7 @@ Solo hobby build. **1 day = one work session of about 2 hours.** At 5 sessions a
 | `docs/research-and-audit` | 8 | 🟡 Guide and practice interviews done; outreach not sent |
 | `feat/observability` | 9–11 | ✅ Merged and deleted |
 | `feat/ai-agent` | 12–19 | ✅ Merged and deleted |
-| `feat/chat-ui` | 20–24 | 🟡 Code done; manual tests and PR left |
+| `feat/chat-ui` | 20–24 | ✅ Merged |
 | `feat/alerts` | 25–30 | ⬜ |
 | `feat/offline-pwa` | 31–33 | ⬜ |
 | `docs/research-and-audit` | 34–40 | ⬜ |
@@ -36,7 +36,7 @@ Already done on `main`: project scaffold, search page, building report, letter p
 | 2 | 8 | `docs/research-and-audit` | Interview recruiting started |
 | 2–3 | 9–11 | `feat/observability` | Logs, errors, and uptime monitoring |
 | 3–4 | 12–19 | `feat/ai-agent` | Working AI agent with 3 tools |
-| 5 | 20–24 | `feat/chat-ui` | Chat screen in the app |
+| 5 | 20–24 | `feat/chat-ui` | ✅ Chat screen in the app |
 | 6 | 25–30 | `feat/alerts` | Email alerts on status changes |
 | 7 | 31–33 | `feat/offline-pwa` | Installable, works offline |
 | 7–8 | 34–40 | `docs/research-and-audit` | 5 interviews, accessibility audit, launch |
@@ -186,13 +186,13 @@ Already done on `main`: project scaffold, search page, building report, letter p
 
 **Day 23: Accessibility**
 - [x] New messages are announced to screen readers (`aria-live`)
-- [ ] Keyboard-only test: open chat, type, send, close (manual)
+- [x] Keyboard-only test: open chat, type, send, close (manual)
 - [x] Check contrast and 44px tap targets
 
 **Day 24: Merge**
 - [x] Add tests for the chat route
-- [ ] Phone test on the Vercel preview link for the PR (manual)
-- [ ] PR → merge → delete the branch
+- [x] Phone test on the Vercel preview link for the PR (manual)
+- [x] PR → merge → delete the branch ([PR #5](https://github.com/erickmarcatoma/tenanttrack-nyc/pull/5))
 
 ✅ **Done when:** a tenant can ask a question from the report page on their phone.
 
