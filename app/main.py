@@ -1,6 +1,7 @@
 """FastAPI entry point."""
 
 import logging
+import os
 from pathlib import Path
 from time import perf_counter
 
@@ -61,5 +62,12 @@ def service_worker() -> FileResponse:
 
 
 @app.get("/healthz", include_in_schema=False)
-def healthz() -> dict[str, str]:
-    return {"status": "ok"}
+def healthz() -> dict[str, str | bool]:
+    # Only yes/no flags and the public commit id: never secret values.
+    current = get_settings()
+    return {
+        "status": "ok",
+        "alerts_enabled": bool(current.database_url),
+        "email_configured": bool(current.smtp_url),
+        "commit": os.environ.get("VERCEL_GIT_COMMIT_SHA", "")[:7] or "unknown",
+    }

@@ -8,7 +8,7 @@ pip install -e ".[dev]"
 uvicorn app.main:app --reload
 ```
 
-Health check: `GET /healthz` returns `{"status": "ok"}`.
+Health check: `GET /healthz` returns `{"status": "ok"}` plus yes/no flags for alerts (`alerts_enabled`, `email_configured`) and the deployed `commit`. It never shows secret values.
 
 ## Deploy
 
