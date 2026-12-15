@@ -22,8 +22,10 @@
       </svg>
       <span>{{ t('app_name') }}</span>
     </a>
+    {% block lang_switch %}
     {% set other = 'es' if lang == 'en' else 'en' %}
     <a class="lang-switch" href="{{ request.url.include_query_params(lang=other) }}" lang="{{ other }}">{{ t('switch_language') }}</a>
+    {% endblock %}
   </header>
   <main id="main">
     {% block content %}{% endblock %}

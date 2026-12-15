@@ -15,7 +15,7 @@ Health check: `GET /healthz` returns `{"status": "ok"}`.
 - Merges to `main` run CI (lint, tests, accessibility).
 - Production URL: https://tenanttrack-nyc.vercel.app/
 - Hosting: Vercel, connected to the GitHub repository. The deployment's `/healthz` endpoint has been verified.
-- Set required environment variables in the Vercel project settings: `NYC_OPEN_DATA_APP_TOKEN`, `GEOCLIENT_API_KEY`, `DATABASE_URL`, and `LLM_API_KEY`. Set `LLM_MODEL` to `gemini-3.5-flash-lite` for the Gemini API integration. Other optional variables: `SMTP_URL`, `SMS_API_KEY`.
+- Set required environment variables in the Vercel project settings: `NYC_OPEN_DATA_APP_TOKEN`, `GEOCLIENT_API_KEY`, `DATABASE_URL`, and `LLM_API_KEY`. Set `LLM_MODEL` to `gemini-3.5-flash-lite` for the Gemini API integration. Alerts also use `SMTP_URL` and `ALERTS_FROM_EMAIL` (see below). `SMS_API_KEY` is reserved for later.
 
 ### Gemini API smoke test
 
@@ -26,6 +26,20 @@ Create a key in [Google AI Studio](https://aistudio.google.com/apikey), then set
 1. Connect the GitHub repository to a Vercel project and configure the production branch.
 2. Add environment variables in the Vercel project settings, then redeploy for changes to take effect.
 3. Confirm the production URL and `/healthz` return successfully after deployment.
+
+### Email alerts
+
+Alerts need a Postgres database and an SMTP email provider. Without `DATABASE_URL` the sign-up form is hidden and the job does nothing.
+
+1. **Database.** Create a Postgres database (for example Neon or Vercel Postgres). Copy its connection string into `DATABASE_URL` in Vercel (Production) and in GitHub **Settings → Secrets and variables → Actions**. `postgres://` URLs are fine; the app switches them to the psycopg driver.
+2. **Tables.** Run `alembic upgrade head` once with `DATABASE_URL` set locally, or run the **Daily alerts** workflow manually (it migrates first).
+3. **Email.** Pick an SMTP provider (Resend, Brevo, Postmark, ...), verify a sender address, and set:
+   - `SMTP_URL=smtp://USER:PASSWORD@HOST:587` (STARTTLS) or `smtps://USER:PASSWORD@HOST:465`. URL-encode special characters in the password (`@` becomes `%40`).
+   - `ALERTS_FROM_EMAIL`, the verified sender address.
+   Add both in Vercel (for the welcome email) and as GitHub Actions secrets (for the daily job).
+4. **Test.** Subscribe on a building report, check for the welcome email, then run **Actions → Daily alerts → Run workflow**. The first run for a building saves a baseline and sends nothing; later runs email when a violation opens, closes, or becomes overdue.
+
+The job runs daily at 6:17 AM New York time (winter; GitHub cron is UTC). Run it locally with `python -m app.alerts.job`.
 
 ## Roll back
 

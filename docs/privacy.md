@@ -5,7 +5,8 @@ TenantTrack NYC is built to collect as little as possible.
 ## What we store
 
 - **Nothing** for address lookups. Addresses are sent to NYC Geoclient to find the building and are not saved.
-- **Alert contact only** (email or phone), the building ID, and language, when a tenant subscribes to alerts.
+- **Alert contact only** (an email address), the building ID, and language, when a tenant subscribes to alerts.
+- **Public violation status** for subscribed buildings (violation ID, status, description from NYC Open Data), so the daily job can tell what changed. This is public data and not linked to a person.
 
 ## What we never store
 
@@ -14,13 +15,13 @@ TenantTrack NYC is built to collect as little as possible.
 
 ## Deletion
 
-Every alert includes a one-tap unsubscribe link. Unsubscribing **deletes** the contact, not just deactivates it.
+Every alert email, including the welcome email sent on sign-up, has a one-tap unsubscribe link. Unsubscribing **deletes** the contact, not just deactivates it.
 
 ## Third parties
 
 - NYC Open Data and Geoclient (public city APIs)
 - LLM provider: receives the question and violation data only, never contact info
-- Email/SMS provider: receives the contact only to send alerts
+- Email provider (SMTP): receives the email address and the alert text only to send alerts
 
 ## Security
 

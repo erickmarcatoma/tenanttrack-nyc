@@ -11,6 +11,7 @@ from app.agent.agent import Agent
 from app.agent.tools import draft_letter
 from app.api import templates
 from app.data import hpd_client, nyc311_client
+from app.db.session import alerts_enabled
 from app.i18n import normalize, translator
 from app.logging_config import log_upstream_error
 from app.rules.deadlines import class_label
@@ -101,6 +102,8 @@ async def building_report(
             "summary": summary,
             "letter_url": letter_url(bin_, bbl, address, lang),
             "chat_url": chat_url(bin_, bbl, address, lang),
+            "report_url": report_url(bin_, bbl, address, lang),
+            "alerts_enabled": alerts_enabled(),
         },
     )
 
@@ -142,7 +145,6 @@ async def letter_page(
             "report_url": report_url(bin_, bbl, address, lang),
         },
     )
-
 
 
 def chat_url(
