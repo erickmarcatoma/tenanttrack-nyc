@@ -63,7 +63,7 @@ button, .button {
   padding: .75rem 1rem; border: 0; border-radius: 6px; cursor: pointer;
   background: var(--accent); color: #fff; text-decoration: none;
 }
-button.secondary { background: #fff; color: var(--accent); border: 2px solid var(--accent); }
+button.secondary, .button.secondary { background: #fff; color: var(--accent); border: 2px solid var(--accent); }
 
 /* Summary banner */
 .summary { border-radius: 8px; padding: 1rem; margin: 1rem 0; }
@@ -99,6 +99,10 @@ button.secondary { background: #fff; color: var(--accent); border: 2px solid var
 .list { list-style: none; padding: 0; margin: 0; }
 .list li { padding: .75rem 0; border-bottom: 1px solid var(--border); }
 .list-title { display: block; font-weight: 600; }
+
+.alerts-signup { margin-top: 1.5rem; padding: 1rem; background: var(--surface); border-radius: 8px; }
+.alerts-signup h2 { margin-top: 0; }
+.alerts-form { display: flex; flex-direction: column; gap: .5rem; }
 
 .ids { margin-top: 2rem; color: var(--muted); font-size: .9375rem; }
 

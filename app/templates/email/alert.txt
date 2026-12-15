@@ -1,0 +1,14 @@
+{{ t('email_greeting') }}
+
+{{ t('email_changes_intro').replace('{address}', building) }}
+
+{% for c in changes -%}
+- {{ t('email_change_' ~ c.kind) }}: {{ c.description or c.violation_id }} (#{{ c.violation_id }})
+{% endfor %}
+{{ t('email_view_report') }}
+{{ report_url }}
+
+{{ t('email_unsubscribe') }}
+{{ unsubscribe_url }}
+
+{{ t('email_footer') }}

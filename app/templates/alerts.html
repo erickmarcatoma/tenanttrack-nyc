@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ t(title_key) }} · {{ t('app_name') }}{% endblock %}
+{# Result pages of a form post or one-time link: switching language here would repeat the action. #}
+{% block lang_switch %}{% endblock %}
+{% block content %}
+<p class="eyebrow">{{ t('alerts_heading') }}</p>
+<h1>{{ t(title_key) }}</h1>
+{% if text %}<p class="lead">{{ text }}</p>{% elif text_key %}<p class="lead">{{ t(text_key) }}</p>{% endif %}
+{% if back_url %}
+<p><a class="button secondary" href="{{ back_url }}">{{ t('alerts_back_to_report') if back_url.startswith('/building/') else t('alerts_back_home') }}</a></p>
+{% endif %}
+{% endblock %}
