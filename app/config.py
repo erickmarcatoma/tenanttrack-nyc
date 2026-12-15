@@ -22,8 +22,11 @@ class Settings(BaseSettings):
     llm_api_key: str = ""
     llm_model: str = ""
 
-    smtp_url: str = ""
+    smtp_url: str = ""  # e.g. smtp://user:password@smtp.example.com:587
+    alerts_from_email: str = ""
     sms_api_key: str = ""
+    # Used to build unsubscribe links in alert emails.
+    public_base_url: str = "https://tenanttrack-nyc.vercel.app"
 
     cache_ttl_seconds: int = 3600
 
