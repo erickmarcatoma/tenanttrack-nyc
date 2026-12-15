@@ -11,7 +11,7 @@ Solo hobby build. **1 day = one work session of about 2 hours.** At 5 sessions a
 
 ## Progress
 
-**Days done: 24 of 40** · Current: **Day 25** (start `feat/alerts`) · Also open: **Day 8** (send tenant outreach)
+**Days done: 24 of 40** · Current: **Day 25** (`feat/alerts` code is in review; next: set up the database and email provider) · Also open: **Day 8** (send tenant outreach)
 
 | Branch | Days | Status |
 | --- | --- | --- |
@@ -21,7 +21,7 @@ Solo hobby build. **1 day = one work session of about 2 hours.** At 5 sessions a
 | `feat/observability` | 9–11 | ✅ Merged and deleted |
 | `feat/ai-agent` | 12–19 | ✅ Merged and deleted |
 | `feat/chat-ui` | 20–24 | ✅ Merged |
-| `feat/alerts` | 25–30 | ⬜ |
+| `feat/alerts` | 25–30 | 🟡 Code and tests done; needs Postgres, SMTP, and Actions secrets |
 | `feat/offline-pwa` | 31–33 | ⬜ |
 | `docs/research-and-audit` | 34–40 | ⬜ |
 
@@ -202,28 +202,28 @@ Already done on `main`: project scaffold, search page, building report, letter p
 
 **Day 25: Database**
 - [ ] Add a Postgres database in the host and set `DATABASE_URL`
-- [ ] Set up Alembic and create the first migration from `app/db/models.py`
+- [x] Set up Alembic and create the first migration from `app/db/models.py`
 
 **Day 26: Subscribe and unsubscribe**
-- [ ] Build `POST /alerts/subscribe` (email only for now)
-- [ ] Build `GET /alerts/unsubscribe/{token}` so it **deletes** the contact
-- [ ] Add a sign-up form on the report page
+- [x] Build `POST /alerts/subscribe` (email only for now)
+- [x] Build `GET /alerts/unsubscribe/{token}` so it **deletes** the contact
+- [x] Add a sign-up form on the report page
 
 **Day 27: Daily job**
-- [ ] `app/alerts/job.py`: load subscriptions, fetch current status, run `diff()`, save snapshots
+- [x] `app/alerts/job.py`: load subscriptions, fetch current status, run `diff()`, save snapshots
 - [ ] Run it locally against a test building
 
 **Day 28: Send emails**
 - [ ] Pick an email provider and set `SMTP_URL`
-- [ ] Write simple English and Spanish email templates with an unsubscribe link
+- [x] Write simple English and Spanish email templates with an unsubscribe link
 
 **Day 29: Schedule it**
 - [ ] Add secrets to GitHub Actions and run `alerts-cron.yml` manually
 - [ ] Confirm that you receive a real email
 
 **Day 30: Merge**
-- [ ] Add tests for subscribe, unsubscribe deletion, and the job
-- [ ] Update `docs/privacy.md` if anything changed
+- [x] Add tests for subscribe, unsubscribe deletion, and the job
+- [x] Update `docs/privacy.md` if anything changed
 - [ ] PR → merge → delete the branch
 
 ✅ **Done when:** you get an email when a test building's violation changes.
