@@ -24,7 +24,7 @@ flowchart LR
 2. `/search` calls Geoclient to get the BIN and BBL, then redirects to `/building/{bin}`.
 3. The report route fetches open HPD violations (by BIN) and recent HPD 311 complaints (by BBL), cached for one hour.
 4. The rules engine evaluates each violation: overdue, due soon, on time, or closed.
-5. The page renders server-side with HTMX; the service worker caches it for offline viewing.
+5. The page renders server-side with HTMX; the service worker (`app/static/service-worker.js`) saves the last 10 report and letter pages for offline viewing. Pages load network first; with no connection, a saved copy is shown with a "You're offline" note, or `/offline` lists the saved reports. Static files (CSS, JS, self-hosted htmx, icons) are served from the cache and refreshed in the background. Bump `VERSION` in the service worker when changing what it caches.
 
 ## AI assistant flow
 

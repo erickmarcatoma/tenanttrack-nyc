@@ -11,7 +11,7 @@ Solo hobby build. **1 day = one work session of about 2 hours.** At 5 sessions a
 
 ## Progress
 
-**Days done: 24 of 40** · Current: **Day 25** (`feat/alerts` code is in review; next: set up the database and email provider) · Also open: **Day 8** (send tenant outreach)
+**Days done: 24 of 40** · Current: **Day 25** (`feat/alerts` code is in review; next: set up the database and email provider) · Also open: **Day 8** (send tenant outreach), **Days 31–33** (`feat/offline-pwa` in review; needs a phone install check)
 
 | Branch | Days | Status |
 | --- | --- | --- |
@@ -22,7 +22,7 @@ Solo hobby build. **1 day = one work session of about 2 hours.** At 5 sessions a
 | `feat/ai-agent` | 12–19 | ✅ Merged and deleted |
 | `feat/chat-ui` | 20–24 | ✅ Merged |
 | `feat/alerts` | 25–30 | 🟡 Code and tests done; needs Postgres, SMTP, and Actions secrets |
-| `feat/offline-pwa` | 31–33 | ⬜ |
+| `feat/offline-pwa` | 31–33 | 🟡 Code and tests done; needs phone install check and Lighthouse on the preview |
 | `docs/research-and-audit` | 34–40 | ⬜ |
 
 Already done on `main`: project scaffold, search page, building report, letter page, rules engine (with draft deadlines), CI, and docs templates.
@@ -233,16 +233,16 @@ Already done on `main`: project scaffold, search page, building report, letter p
 ## Week 7: `feat/offline-pwa`
 
 **Day 31: Installable app**
-- [ ] Create app icons (192px and 512px) and add them to `manifest.json`
-- [ ] Check that "Add to Home Screen" works on Android and iPhone
+- [x] Create app icons (192px, 512px, maskable 512px, and a 180px Apple touch icon) and add them to `manifest.json`
+- [ ] Check that "Add to Home Screen" works on Android and iPhone (manual, on the Vercel preview)
 
 **Day 32: Offline**
-- [ ] Recently viewed reports open with no connection
-- [ ] Show a small "You're offline: showing saved data" note
+- [x] Recently viewed reports open with no connection (last 10 saved; `/offline` lists them)
+- [x] Show a small "You're offline: showing saved data" note (with the saved time, English and Spanish)
 
 **Day 33: Performance and merge**
-- [ ] Run Lighthouse (mobile, slow 4G): target ≥ 90 performance and < 3 s for the report
-- [ ] Fix the biggest issues
+- [ ] Run Lighthouse (mobile, slow 4G): target ≥ 90 performance and < 3 s for the report (local run with stubbed data: 100, report LCP 1.4 s; re-run on the Vercel preview)
+- [x] Fix the biggest issues: self-host htmx (no third-party script), gzip responses
 - [ ] PR → merge → delete the branch
 
 ✅ **Done when:** the app installs, opens offline, and scores ≥ 90.

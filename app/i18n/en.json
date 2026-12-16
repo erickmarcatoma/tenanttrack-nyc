@@ -84,5 +84,12 @@
   "email_view_report": "See the full report:",
   "email_unsubscribe": "Stop these emails (this deletes your email address):",
   "email_footer": "TenantTrack NYC uses public NYC Open Data. This is not legal advice.",
-  "email_this_building": "your building"
+  "email_this_building": "your building",
+  "offline_note": "You're offline: showing saved data.",
+  "offline_saved_at": "Saved {date}.",
+  "offline_title": "You're offline",
+  "offline_text": "This page isn't saved on this device yet. Reports you opened recently still work without a connection.",
+  "offline_saved_reports": "Saved reports",
+  "offline_none_saved": "No saved reports yet. Open a building report while online to save it here.",
+  "offline_retry": "Try again"
 }

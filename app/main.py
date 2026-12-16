@@ -6,6 +6,7 @@ from pathlib import Path
 from time import perf_counter
 
 from fastapi import FastAPI, Request
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.base import RequestResponseEndpoint
@@ -23,6 +24,8 @@ configure_logging(settings.log_level)
 init_sentry(settings.sentry_dsn)
 
 app = FastAPI(title="TenantTrack NYC", version="0.1.0")
+# Compress HTML, CSS and JS (htmx is ~50 KB raw, ~16 KB gzipped).
+app.add_middleware(GZipMiddleware, minimum_size=1000)
 app.mount("/static", StaticFiles(directory=BASE_DIR / "static"), name="static")
 
 request_log = logging.getLogger("app.request")
