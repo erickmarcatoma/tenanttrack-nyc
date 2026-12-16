@@ -98,3 +98,28 @@ if (window.matchMedia("(min-width: 48rem)").matches) {
 document.querySelectorAll("select[data-autosubmit]").forEach((select) => {
   select.addEventListener("change", () => select.form.requestSubmit());
 });
+
+// Letter page: character count, live apartment label, and printing just the letter.
+(function letterPage() {
+  const count = document.getElementById("char-count");
+  if (!count) return;
+  const field = () => document.getElementById("letter");
+  const updateCount = () => {
+    count.textContent = count.dataset.template.replace("{n}", field().value.length);
+  };
+  document.addEventListener("input", (event) => {
+    if (event.target.id === "letter") updateCount();
+    if (event.target.id === "apartment") {
+      const shown = document.getElementById("apt-display");
+      shown.textContent = event.target.value.trim() || shown.dataset.empty;
+    }
+  });
+  // The letter is redrawn after the details change (htmx swaps the text box).
+  document.body.addEventListener("htmx:afterSwap", updateCount);
+  document.addEventListener("click", (event) => {
+    const btn = event.target.closest("[data-print]");
+    if (!btn) return;
+    document.getElementById("print-copy").textContent = document.querySelector(btn.dataset.print).value;
+    window.print();
+  });
+})();

@@ -2,7 +2,7 @@
 // - Static files: served from cache, refreshed in the background.
 // - Pages: network first. Recently viewed reports and letters are saved so they open offline.
 // - With no connection and no saved copy, show the offline page.
-const VERSION = "v6";
+const VERSION = "v7";
 const STATIC_CACHE = `tenanttrack-static-${VERSION}`;
 const PAGE_CACHE = `tenanttrack-pages-${VERSION}`;
 const MAX_PAGES = 10;
@@ -21,8 +21,9 @@ const STATIC_FILES = [
 // Pages worth keeping for offline use: home, reports, and letters. Chat and alert pages need the
 // network anyway. A letter with the tenant's name or apartment is never saved (see docs/privacy.md).
 const SAVED_PAGE = /^\/(building\/[^/]+(\/letter)?)?$/;
+const PRIVATE_PARAMS = ["name", "apartment", "landlord"];
 const shouldSave = (url) =>
-  SAVED_PAGE.test(url.pathname) && !url.searchParams.get("name") && !url.searchParams.get("apartment");
+  SAVED_PAGE.test(url.pathname) && !PRIVATE_PARAMS.some((p) => url.searchParams.get(p));
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
