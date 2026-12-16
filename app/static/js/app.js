@@ -88,3 +88,13 @@ document.addEventListener("htmx:afterRequest", (event) => {
   const log = document.getElementById("chat-log");
   if (log && log.lastElementChild) log.lastElementChild.scrollIntoView({ block: "nearest" });
 });
+
+// Report page: open [data-open-wide] panels when there is room (they stay collapsed on phones),
+// and re-sort as soon as the sort menu changes (the Sort button is the no-JavaScript fallback).
+document.documentElement.classList.add("js");
+if (window.matchMedia("(min-width: 48rem)").matches) {
+  document.querySelectorAll("details[data-open-wide]").forEach((d) => (d.open = true));
+}
+document.querySelectorAll("select[data-autosubmit]").forEach((select) => {
+  select.addEventListener("change", () => select.form.requestSubmit());
+});

@@ -50,6 +50,9 @@ def letter_url(
 
 
 REPORT_PAGE_SIZE = 10
+VIEW_DEFAULTS = {"status": "all", "sort": "urgent"}
+# The first digit of a BBL is the borough code.
+BOROUGHS = {"1": "Manhattan", "2": "Bronx", "3": "Brooklyn", "4": "Queens", "5": "Staten Island"}
 _STATUS_ORDER = {
     RepairStatus.OVERDUE: 0,
     RepairStatus.DUE_SOON: 1,
@@ -74,6 +77,7 @@ async def building_report(
     lang: str = "en",
     status: str = Query("all", pattern=r"^(all|overdue|due_soon|on_time)$"),
     show: str = Query("", pattern=r"^(all)?$"),
+    sort: str = Query("urgent", pattern=r"^(urgent|recent)$"),
 ):
     lang = normalize(lang)
     t = translator(lang)
@@ -99,7 +103,10 @@ async def building_report(
                 "chat_url": chat_url(bin_, bbl, address, lang, v.violation_id),
             }
         )
-    rows.sort(key=_sort_key)
+    if sort == "recent":
+        rows.sort(key=lambda r: r["v"].issued_date or date.min, reverse=True)
+    else:
+        rows.sort(key=_sort_key)
     counts = Counter(r["eval"].status.value for r in rows)
 
     # Long lists: filter by status (plain links, no JavaScript) and show the first few.
@@ -108,15 +115,22 @@ async def building_report(
     if show != "all":
         shown = shown[:REPORT_PAGE_SIZE]
     base = report_url(bin_, bbl, address, lang)
+
+    def view_url(**changes) -> str:
+        # Keep only non-default view settings, so the plain report URL stays short.
+        state = {"status": status, "sort": sort, **changes}
+        extra = {k: v for k, v in state.items() if v and v != VIEW_DEFAULTS.get(k)}
+        return f"{base}&{urlencode(extra)}" if extra else base
+
     filters = [
         {
             "key": key,
             "count": len(rows) if key == "all" else counts.get(key, 0),
-            "url": base if key == "all" else f"{base}&{urlencode({'status': key})}",
+            "url": view_url(status=key),
         }
         for key in ("all", "overdue", "due_soon", "on_time")
     ]
-    show_all_url = f"{base}&{urlencode({'status': status, 'show': 'all'})}#violations-heading"
+    show_all_url = view_url(show="all") + "#violations-heading"
 
     overdue = sum(1 for r in rows if r["eval"].status == RepairStatus.OVERDUE)
     if overdue == 1:
@@ -134,6 +148,8 @@ async def building_report(
             "bbl": bbl,
             "address": address,
             "rows": shown,
+            "sort": sort,
+            "borough": BOROUGHS.get(bbl[0], "") if bbl else "",
             "total": len(rows),
             "shown_total": shown_total,
             "counts": counts,

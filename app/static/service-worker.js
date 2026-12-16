@@ -2,7 +2,7 @@
 // - Static files: served from cache, refreshed in the background.
 // - Pages: network first. Recently viewed reports and letters are saved so they open offline.
 // - With no connection and no saved copy, show the offline page.
-const VERSION = "v4";
+const VERSION = "v5";
 const STATIC_CACHE = `tenanttrack-static-${VERSION}`;
 const PAGE_CACHE = `tenanttrack-pages-${VERSION}`;
 const MAX_PAGES = 10;
@@ -14,6 +14,7 @@ const STATIC_FILES = [
   "/static/manifest.json",
   "/static/icons/icon.svg",
   "/static/img/skyline.svg",
+  "/static/img/building.svg",
   "/static/icons/icon-192.png",
 ];
 

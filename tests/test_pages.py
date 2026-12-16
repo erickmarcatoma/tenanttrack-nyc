@@ -48,8 +48,10 @@ def test_report_leads_with_overdue_summary_and_address(client):
     assert "123 Sample St, Brooklyn" in html
     assert "1 repair is overdue" in html
     assert "What can I do?" in html
-    # IDs are tucked away, not shown as the heading.
-    assert "<summary>Building IDs</summary>" in html
+    # IDs live in the building information panel, not in the heading.
+    assert "<h2>Building information</h2>" in html
+    assert "<dt>BIN</dt><dd>3000001</dd>" in html
+    assert "Borough: Brooklyn" in html
     # Friendly dates.
     assert "Fix by Jan 11, 2026" in html
 
@@ -225,8 +227,8 @@ def test_search_error_is_linked_to_the_address_field(client):
 
 def test_report_shows_status_tiles_and_sorts_most_urgent_first(client):
     html = client.get("/building/3000001").text
-    assert 'class="tile tile-overdue"><span class="tile-n">1</span>' in html
-    assert 'class="tile tile-on_time"><span class="tile-n">1</span>' in html
+    assert html.count('<span class="tile-n">1</span>') == 2
+    assert '<span class="tile-n">0</span> <span class="tile-label">Due soon' in html
     # Overdue heat first, then the on-time faucet, then the closed hallway.
     assert html.index("provide heat") < html.index("leaky faucet") < html.index("paint public")
 
@@ -249,3 +251,19 @@ def test_long_report_shows_first_ten_then_show_all(client, hpd_rows):
     html = client.get("/building/3000001", params={"show": "all"}).text
     assert html.count('<li class="card ') == 15
     assert "Show all" not in html
+
+
+def test_report_can_sort_most_recent_first(client):
+    html = client.get("/building/3000001", params={"sort": "recent"}).text
+    # Issued Oct 2026, then Jan 2026, then Jun 2025.
+    assert html.index("leaky faucet") < html.index("provide heat") < html.index("paint public")
+    assert '<option value="recent" selected>' in html
+    # Filters keep the chosen sort.
+    assert "status=overdue&amp;sort=recent" in html
+
+
+def test_overdue_card_shows_deadline_and_days_late_in_red(client):
+    html = client.get("/building/3000001").text
+    assert '<p class="details late">' in html
+    assert "295 days late" in html
+    assert "What does this mean?" in html
