@@ -53,7 +53,7 @@ a { color: var(--accent); }
 .lang-toggle a:not([aria-current]):hover { text-decoration: underline; }
 .brand { display: flex; align-items: center; gap: .5rem; font-size: 1.125rem; white-space: nowrap; }
 .site-header { gap: .75rem; }
-.brand-icon { width: 28px; height: 28px; }
+.brand-icon { width: 32px; height: 32px; }
 
 /* Layout: bottom padding leaves room for a floating chat button. */
 main { max-width: 42rem; margin: 0 auto; padding: 1rem 1rem 2rem; }
