@@ -18,12 +18,12 @@
   <svg class="summary-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 7v6M12 16.5v.5" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
   <div class="summary-body">
     <h2 id="summary-heading">{{ summary }}</h2>
-    <p>{{ t('summary_overdue_text') }}</p>
+    <p class="summary-text">{{ t('summary_overdue_text') }}</p>
     <details class="explainer">
       <summary>{{ t('what_does_this_mean') }}</summary>
       <p>{{ t('overdue_explainer') }}</p>
     </details>
-    <a class="button" href="{{ letter_url }}">{{ t('what_can_i_do') }}</a>
+    <a class="button summary-action" href="{{ letter_url }}">{{ t('what_can_i_do') }}</a>
   </div>
 </section>
 {% else %}
