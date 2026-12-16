@@ -93,7 +93,7 @@ button.secondary, .button.secondary { background: #fff; color: var(--accent); bo
 .cards { list-style: none; padding: 0; display: grid; gap: .75rem; }
 .card {
   border: 1px solid var(--border); border-left: 6px solid var(--border);
-  border-radius: 6px; padding: .75rem;
+  border-radius: 8px; padding: .75rem; box-shadow: 0 1px 3px rgba(16, 48, 79, .08);
 }
 .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: .75rem; }
 .card .desc { margin: 0; font-weight: 600; }
@@ -101,8 +101,35 @@ button.secondary, .button.secondary { background: #fff; color: var(--accent); bo
   flex-shrink: 0; font-weight: 700; font-size: .8125rem; text-transform: uppercase;
   padding: .125rem .5rem; border-radius: 999px;
 }
-.card-actions { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: .25rem; }
-.card-action { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
+.card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; margin-top: .5rem; }
+.button.small { min-height: 44px; padding: .5rem .75rem; font-size: .9375rem; text-align: center; }
+
+/* At-a-glance count tiles */
+.tiles { list-style: none; margin: 0 0 .5rem; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: .5rem; }
+.tile {
+  display: flex; flex-direction: column; align-items: center; padding: .75rem .5rem;
+  border-radius: 8px; border-top: 4px solid; font-weight: 700; text-align: center;
+}
+.tile-n { font-size: 1.75rem; line-height: 1.1; }
+.tile-label { font-size: .875rem; }
+.tile-overdue { background: var(--overdue-bg); color: var(--overdue); }
+.tile-due_soon { background: var(--due-soon-bg); color: var(--due-soon); }
+.tile-on_time { background: var(--ok-bg); color: var(--ok); }
+
+/* Status filter chips (plain links, so they work without JavaScript) */
+.filters { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 .75rem; }
+.chip {
+  display: inline-flex; align-items: center; gap: .375rem; min-height: 44px; padding: 0 .875rem;
+  border: 2px solid var(--accent); border-radius: 999px; font-weight: 600; text-decoration: none;
+}
+.chip-n { padding: 0 .4rem; border-radius: 999px; background: #dcebf8; font-size: .8125rem; }
+.chip[aria-current] { background: var(--accent); color: #fff; }
+.chip[aria-current] .chip-n { background: #fff; color: var(--accent); }
+
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+}
 .status-overdue { border-left-color: var(--overdue); }
 .status-overdue .badge { color: var(--overdue); background: var(--overdue-bg); }
 .status-due_soon { border-left-color: var(--due-soon); }
@@ -156,6 +183,15 @@ button[disabled] { opacity: .6; cursor: wait; }
   box-shadow: 0 2px 8px rgba(0, 0, 0, .25);
 }
 .chat-fab svg { width: 22px; height: 22px; }
+/* On phones the button is an icon only, so it covers less of the list. */
+@media (max-width: 40rem) {
+  .chat-fab { width: 56px; height: 56px; padding: 0; justify-content: center; }
+  .chat-fab svg { width: 26px; height: 26px; }
+  .fab-label {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+  }
+}
 
 .site-footer { max-width: 42rem; margin: 0 auto 1.5rem; padding: 0 1rem; color: var(--muted); font-size: .875rem; }
 

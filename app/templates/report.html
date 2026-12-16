@@ -18,15 +18,36 @@
 </section>
 {% endif %}
 
+{% if total %}
+<section aria-labelledby="glance-heading">
+  <h2 id="glance-heading" class="visually-hidden">{{ t('at_a_glance') }}</h2>
+  <ul class="tiles">
+    {% for key in ('overdue', 'due_soon', 'on_time') %}
+    <li class="tile tile-{{ key }}"><span class="tile-n">{{ counts.get(key, 0) }}</span> <span class="tile-label">{{ t('status_' ~ key) }}</span></li>
+    {% endfor %}
+  </ul>
+</section>
+{% endif %}
+
 <section aria-labelledby="violations-heading">
-  <h2 id="violations-heading">{{ t('open_violations') }} ({{ rows|length }})</h2>
+  <h2 id="violations-heading">{{ t('open_violations') }} ({{ total }})</h2>
+  {% if total > 1 %}
+  <nav class="filters" aria-label="{{ t('filter_label') }}">
+    {% for f in filters %}
+    <a class="chip" href="{{ f.url }}#violations-heading"{% if f.key == status_filter %} aria-current="true"{% endif %}>
+      {{ t('filter_all') if f.key == 'all' else t('status_' ~ f.key) }} <span class="chip-n">{{ f.count }}</span>
+    </a>
+    {% endfor %}
+  </nav>
+  {% endif %}
   {% if rows %}
+  {% if shown_total > rows|length %}<p class="details">{{ t('showing_n_of').replace('{n}', rows|length|string).replace('{total}', shown_total|string) }}</p>{% endif %}
   <ul class="cards">
     {% for r in rows %}
     {% set st = r.eval.status %}
     <li class="card status-{{ st }}">
       <div class="card-top">
-        <p class="desc">{{ r.v.description }}</p>
+        <p class="desc" id="v-{{ r.v.violation_id }}">{{ r.v.description }}</p>
         {% if st != 'unknown' %}<span class="badge">{{ t('status_' ~ st) }}</span>{% endif %}
       </div>
       <p class="details">
@@ -40,12 +61,17 @@
       </p>
       {% endif %}
       <div class="card-actions">
-        <a class="card-action" href="{{ r.chat_url }}">{{ t('ask_about_this') }}</a>
-        <a class="card-action" href="{{ r.letter_url }}">{{ t('draft_about_this') }}</a>
+        <a class="button secondary small" href="{{ r.chat_url }}" aria-describedby="v-{{ r.v.violation_id }}">{{ t('ask_about_this') }}</a>
+        <a class="button secondary small" href="{{ r.letter_url }}" aria-describedby="v-{{ r.v.violation_id }}">{{ t('letter_short') }}</a>
       </div>
     </li>
     {% endfor %}
   </ul>
+  {% if shown_total > rows|length %}
+  <p><a class="button secondary" href="{{ show_all_url }}">{{ t('show_all').replace('{n}', shown_total|string) }}</a></p>
+  {% endif %}
+  {% elif total %}
+  <p>{{ t('no_violations_filtered') }}</p>
   {% else %}
   <p>{{ t('no_violations') }}</p>
   {% endif %}
@@ -86,7 +112,7 @@
   <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
     <path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
   </svg>
-  <span>{{ t('ask_assistant') }}</span>
+  <span class="fab-label">{{ t('ask_assistant') }}</span>
 </a>
 
 <details class="ids">

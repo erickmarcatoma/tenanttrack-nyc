@@ -108,5 +108,12 @@
   "trust_affiliation_text": "Los datos pueden no estar al día.",
   "trust_legal_title": "No es asesoría legal.",
   "trust_legal_text": "Use esta información con responsabilidad.",
-  "language_label": "Idioma"
+  "language_label": "Idioma",
+  "at_a_glance": "Resumen",
+  "filter_label": "Mostrar violaciones",
+  "filter_all": "Todas",
+  "showing_n_of": "Mostrando {n} de {total}",
+  "show_all": "Ver las {n}",
+  "no_violations_filtered": "No hay violaciones con este estado.",
+  "letter_short": "Escribir carta"
 }

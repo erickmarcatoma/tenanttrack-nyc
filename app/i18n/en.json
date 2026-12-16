@@ -108,5 +108,12 @@
   "trust_affiliation_text": "Data may not be real-time.",
   "trust_legal_title": "Not legal advice.",
   "trust_legal_text": "Use this information responsibly.",
-  "language_label": "Language"
+  "language_label": "Language",
+  "at_a_glance": "At a glance",
+  "filter_label": "Show violations",
+  "filter_all": "All",
+  "showing_n_of": "Showing {n} of {total}",
+  "show_all": "Show all {n}",
+  "no_violations_filtered": "No violations with this status.",
+  "letter_short": "Write a letter"
 }
