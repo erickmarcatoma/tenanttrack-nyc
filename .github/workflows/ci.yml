@@ -51,7 +51,7 @@ jobs:
             "/building/3000001/chat?bbl=3012340001&address=123+Sample+St"
             "/building/3000001/chat?bbl=3012340001&lang=es"
           )
-          urls=$(printf 'http://localhost:8000%s,' "${pages[@]}")
-          npx --yes @axe-core/cli "${urls%,}" \
+          # One argument per URL: the CLI reads a comma-joined list as a single URL.
+          npx --yes @axe-core/cli "${pages[@]/#/http://localhost:8000}" \
             --tags wcag2a,wcag2aa,wcag21a,wcag21aa \
             --exit --chromedriver-path "$(which chromedriver)"
