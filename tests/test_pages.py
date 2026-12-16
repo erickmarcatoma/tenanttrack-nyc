@@ -213,3 +213,10 @@ def test_report_links_to_chat(client):
     assert "Ask about this" in html
     assert "/building/3000001/chat?bbl=3012340001&amp;address=123+Sample+St&amp;lang=en" in html
     assert "violation=15001001" in html
+
+
+def test_search_error_is_linked_to_the_address_field(client):
+    html = client.get("/", params={"error": "1"}).text
+    assert 'id="address-error" role="alert"' in html
+    assert 'aria-invalid="true" aria-describedby="address-error"' in html
+    assert "aria-invalid" not in client.get("/").text

@@ -23,7 +23,7 @@ Solo hobby build. **1 day = one work session of about 2 hours.** At 5 sessions a
 | `feat/chat-ui` | 20–24 | ✅ Merged |
 | `feat/alerts` | 25–30 | 🟡 Code and tests done; needs Postgres, SMTP, and Actions secrets |
 | `feat/offline-pwa` | 31–33 | 🟡 Code and tests done; needs phone install check and Lighthouse on the preview |
-| `docs/research-and-audit` | 34–40 | ⬜ |
+| `docs/research-and-audit` | 34–40 | 🟡 Audit done except phone screen reader checks; interviews not started |
 
 Already done on `main`: project scaffold, search page, building report, letter page, rules engine (with draft deadlines), CI, and docs templates.
 
@@ -267,13 +267,14 @@ Already done on `main`: project scaffold, search page, building report, letter p
 - [ ] Make the top 2 changes (on a small `fix/` branch if they're code)
 
 **Day 38: Accessibility audit**
-- [ ] Make the axe check in CI required (remove `continue-on-error`)
-- [ ] Run manual checks: keyboard, VoiceOver, TalkBack, 200% zoom
-- [ ] Fill in `docs/accessibility-audit.md`
+- [x] Make the axe check in CI required (remove `continue-on-error`); it now scans 9 page states with fixture data
+- [x] Run keyboard, 200% zoom/reflow, and text-spacing checks
+- [ ] Run VoiceOver and TalkBack checks on a phone
+- [x] Fill in `docs/accessibility-audit.md`
 
 **Day 39: Fix audit issues**
-- [ ] Fix every critical or serious issue
-- [ ] Re-run the checks and mark them fixed
+- [x] Fix every critical or serious issue (focus ring and field border contrast)
+- [x] Re-run the checks and mark them fixed
 
 **Day 40: Launch**
 - [ ] Update the README with screenshots, the live link, and what you learned
