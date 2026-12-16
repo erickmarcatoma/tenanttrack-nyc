@@ -93,7 +93,7 @@ def test_chat_page_renders(client):
     assert "Ask about your building" in html
     assert "123 Sample St" in html
     assert 'role="log"' in html and 'aria-live="polite"' in html
-    assert '<label for="chat-message">Your question</label>' in html
+    assert '<label for="chat-message" class="visually-hidden">Your question</label>' in html
     assert 'name="message"' in html
     assert "Send" in html
     # Back link keeps the building context.
@@ -300,3 +300,17 @@ def test_letter_page_has_print_and_certified_mail_tip(client):
     assert "certified mail" in html
     es = client.get("/building/3000001/letter", params={"lang": "es"}).text
     assert "correo certificado" in es and "Imprimir" in es
+
+
+def test_chat_page_has_starters_ai_note_and_no_floating_button(client):
+    html = client.get(
+        "/building/3000001/chat", params={"bbl": "3012340001", "address": "123 Sample St"}
+    ).text
+    assert 'name="message" value="Which violations are most urgent?"' in html
+    assert 'name="message" value="What do these violations mean?"' in html
+    # The letter question goes straight to the letter page.
+    assert 'class="starter" href="/building/3000001/letter?' in html
+    assert "Answers are AI-generated and may contain mistakes. Not legal advice." in html
+    assert "chat-fab" not in html
+    es = client.get("/building/3000001/chat", params={"lang": "es"}).text
+    assert "¿Qué violaciones son más urgentes?" in es and "generadas por IA" in es

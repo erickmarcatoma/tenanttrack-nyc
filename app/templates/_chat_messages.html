@@ -1,6 +1,10 @@
+{% from "_robot.html" import robot %}
 {% for m in messages %}
 <li class="msg msg-{{ m.role }}{% if m.error %} msg-error{% endif %}">
-  <span class="msg-author">{{ t('chat_you') if m.role == 'user' else t('chat_assistant') }}</span>
-  <p>{{ m.text }}</p>
+  {% if m.role != 'user' %}{{ robot('msg-avatar') }}{% endif %}
+  <div class="msg-bubble">
+    <span class="msg-author">{{ t('chat_you') if m.role == 'user' else t('chat_assistant') }}</span>
+    <p>{{ m.text }}</p>
+  </div>
 </li>
 {% endfor %}

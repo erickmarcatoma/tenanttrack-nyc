@@ -1,35 +1,111 @@
 {% extends "base.html" %}
+{% from "_robot.html" import robot %}
 {% block title %}{{ t('chat_title') }} · {{ t('app_name') }}{% endblock %}
+{% block main_attrs %} class="report chat-page"{% endblock %}
 {% block content %}
-<p><a href="{{ report_url }}">← {{ t('back_to_report') }}</a></p>
-<h1>{{ t('chat_title') }}</h1>
-<p class="lead">{{ address or (t('building') ~ ' ' ~ bin) }}</p>
+<p class="back-link"><a href="{{ report_url }}">← {{ t('back_to_report') }}</a></p>
 
-<div role="log" aria-live="polite" aria-label="{{ t('chat_log_label') }}">
-<ol class="chat-log" id="chat-log">
-  <li class="msg msg-assistant">
-    <span class="msg-author">{{ t('chat_assistant') }}</span>
-    <p>{{ t('chat_welcome') }}</p>
-  </li>
-  {% include "_chat_messages.html" %}
-</ol>
+<div class="chat-head">
+  <div class="chat-hero" aria-hidden="true">
+    {{ robot('hero-robot') }}
+    <span class="hero-bubble">?</span>
+  </div>
+  <div>
+    <h1>{{ t('chat_title') }}</h1>
+    <p class="lead">{{ t('chat_intro') }}</p>
+    <p class="building-pill">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 11v6M12 7.5v.5" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <span>{{ t('chat_building') }}: <strong>{{ address or bin }}</strong>{% if address %} · BIN: <strong>{{ bin }}</strong>{% endif %}</span>
+    </p>
+  </div>
 </div>
 
-<p id="chat-thinking" class="chat-thinking htmx-indicator" role="status">{{ t('chat_thinking') }}</p>
+<div class="chat-layout">
+  <section class="chat-card" aria-labelledby="chat-heading">
+    <h2 id="chat-heading" class="visually-hidden">{{ t('chat_log_label') }}</h2>
+    <div role="log" aria-live="polite" aria-label="{{ t('chat_log_label') }}">
+      <ol class="chat-log" id="chat-log">
+        <li class="msg msg-assistant">
+          {{ robot('msg-avatar') }}
+          <div class="msg-bubble">
+            <span class="msg-author">{{ t('chat_assistant') }}</span>
+            <p>{{ t('chat_welcome') }}</p>
+          </div>
+        </li>
+        {% include "_chat_messages.html" %}
+      </ol>
+    </div>
 
-<form class="chat-form" id="chat-form" action="/building/{{ bin }}/chat" method="post"
-      hx-post="/building/{{ bin }}/chat" hx-target="#chat-log" hx-swap="beforeend"
-      hx-indicator="#chat-thinking" hx-disabled-elt="find button">
-  <input type="hidden" name="lang" value="{{ lang }}">
-  {% if bbl %}<input type="hidden" name="bbl" value="{{ bbl }}">{% endif %}
-  <input type="hidden" name="address" value="{{ address }}">
-  <label for="chat-message">{{ t('chat_input_label') }}</label>
-  <div class="chat-input-row">
-    <input id="chat-message" name="message" type="text" required maxlength="2000"
-           autocomplete="off" placeholder="{{ t('chat_placeholder') }}" value="{{ prefill }}">
-    <button type="submit">{{ t('chat_send') }}</button>
-  </div>
-</form>
+    {# Example questions: each is its own tiny form, so it works without JavaScript too. #}
+    <ul class="starters">
+      {% for key, icon in (('chat_q_meaning', 'warn'), ('chat_q_repair', 'wrench'), ('chat_q_letter', 'letter'), ('chat_q_urgent', 'clock')) %}
+      <li>
+        {% if key == 'chat_q_letter' %}
+        <a class="starter" href="{{ letter_url }}">
+        {% else %}
+        <form action="/building/{{ bin }}/chat" method="post" hx-post="/building/{{ bin }}/chat" hx-target="#chat-log"
+              hx-swap="beforeend" hx-indicator="#chat-thinking" hx-disabled-elt="find button">
+          <input type="hidden" name="lang" value="{{ lang }}">
+          {% if bbl %}<input type="hidden" name="bbl" value="{{ bbl }}">{% endif %}
+          <input type="hidden" name="address" value="{{ address }}">
+          <input type="hidden" name="message" value="{{ t(key) }}">
+          <button type="submit" class="starter">
+        {% endif %}
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            {% if icon == 'warn' %}<path d="M12 3 2 21h20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 10v5M12 17.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            {% elif icon == 'wrench' %}<g transform="matrix(-1 0 0 1 24 0)"><path d="M22.7 19 13.6 9.9c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z" fill="currentColor"/></g>
+            {% elif icon == 'letter' %}<path d="M6 2h9l5 5v13a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 12h8M8 16h6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            {% else %}<circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 6.5V12l3.5 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>{% endif %}
+          </svg>
+          {{ t(key) }}
+        {% if key == 'chat_q_letter' %}</a>{% else %}</button>
+        </form>{% endif %}
+      </li>
+      {% endfor %}
+    </ul>
 
-<p class="details">{{ t('chat_note') }}</p>
+    <p id="chat-thinking" class="chat-thinking htmx-indicator" role="status">{{ t('chat_thinking') }}</p>
+
+    <form class="chat-form" id="chat-form" action="/building/{{ bin }}/chat" method="post"
+          hx-post="/building/{{ bin }}/chat" hx-target="#chat-log" hx-swap="beforeend"
+          hx-indicator="#chat-thinking" hx-disabled-elt="find button">
+      <input type="hidden" name="lang" value="{{ lang }}">
+      {% if bbl %}<input type="hidden" name="bbl" value="{{ bbl }}">{% endif %}
+      <input type="hidden" name="address" value="{{ address }}">
+      <label for="chat-message" class="visually-hidden">{{ t('chat_input_label') }}</label>
+      <div class="chat-input-row">
+        <span class="chat-input-wrap">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          <input id="chat-message" name="message" type="text" required maxlength="2000"
+                 autocomplete="off" placeholder="{{ t('chat_placeholder') }}" value="{{ prefill }}"
+                 aria-describedby="chat-ai-note">
+        </span>
+        <button type="submit">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 11 21 3l-6 18-3.5-7.5z" fill="currentColor"/></svg>
+          {{ t('chat_send') }}
+        </button>
+      </div>
+      <p class="details chat-ai-note" id="chat-ai-note">{{ t('chat_ai_note') }}</p>
+    </form>
+  </section>
+
+  <details class="panel tips chat-tips" data-open-wide>
+    <summary>
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2zM9 19h6v1.5a1.5 1.5 0 0 1-1.5 1.5h-3A1.5 1.5 0 0 1 9 20.5z" fill="currentColor"/></svg>
+      <h2>{{ t('chat_tips_heading') }}</h2>
+    </summary>
+    <ul class="tip-list">
+      {% for key in ('chat_tip_specific', 'chat_tip_topics') %}
+      <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="m7.5 12.5 3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>{{ t(key) }}</li>
+      {% endfor %}
+      <li><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="m7.5 12.5 3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg><a href="{{ report_url }}">{{ t('chat_tip_report') }}</a></li>
+    </ul>
+  </details>
+</div>
+
+<p class="note">
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 11v6M12 7.5v.5" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+  <span><strong>{{ t('note') }}</strong> {{ t('disclaimer') }}</span>
+</p>
 {% endblock %}
+{% block footer_text %}{% endblock %}

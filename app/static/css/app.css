@@ -569,3 +569,73 @@ button.secondary, .button.secondary { color: var(--link); border-color: var(--li
   main { padding: 0; max-width: none; }
   .print-copy { display: block !important; white-space: pre-wrap; font: 12pt/1.5 Georgia, serif; color: #000; }
 }
+
+/* Ask (chat) page */
+.chat-head { display: flex; gap: 1.25rem; align-items: center; margin-bottom: 1rem; }
+.chat-head h1 { margin: 0 0 .25rem; font-size: clamp(1.75rem, 4vw, 2.25rem); }
+.chat-head .lead { margin: 0 0 .5rem; color: var(--muted); font-size: 1rem; }
+.chat-hero {
+  position: relative; flex-shrink: 0; display: grid; place-items: center; width: 150px; height: 130px;
+  border-radius: 50%; background: radial-gradient(circle at 50% 60%, #dcebf8 0 60%, transparent 61%);
+}
+.hero-robot { width: 108px; height: 108px; }
+.hero-bubble {
+  position: absolute; top: 4px; right: 6px; display: grid; place-items: center; width: 38px; height: 38px;
+  border-radius: 50%; background: var(--link); color: #fff; font-weight: 800; font-size: 1.375rem;
+}
+@media (max-width: 40rem) {
+  .chat-head { align-items: flex-start; gap: .75rem; }
+  .chat-hero { width: 72px; height: 68px; }
+  .hero-robot { width: 56px; height: 56px; }
+  .hero-bubble { width: 24px; height: 24px; font-size: .875rem; top: 0; right: 0; }
+}
+.building-pill {
+  display: inline-flex; align-items: center; gap: .5rem; margin: 0; padding: .375rem .875rem;
+  background: var(--info-bg); border: 1px solid var(--info-border); border-radius: 999px; font-size: .9375rem;
+}
+.building-pill svg { flex-shrink: 0; width: 18px; height: 18px; color: var(--link); }
+
+.chat-layout { display: grid; gap: 1rem; align-items: start; }
+@media (min-width: 56rem) { .chat-layout { grid-template-columns: minmax(0, 2.2fr) minmax(0, 1fr); } }
+.chat-card { padding: 1rem; border: 1px solid var(--border); border-radius: 12px; background: #fff; box-shadow: 0 1px 3px rgba(16, 48, 79, .08); }
+.chat-page .chat-log { margin: 0 0 .75rem; }
+.chat-page .msg { display: flex; gap: .625rem; align-items: flex-start; max-width: 92%; padding: 0; border: 0; background: none; }
+.chat-page .msg-bubble { padding: .75rem 1rem; border-radius: 14px; }
+.chat-page .msg-assistant .msg-bubble { background: var(--info-bg); border: 1px solid var(--info-border); border-top-left-radius: 4px; }
+.chat-page .msg-user { align-self: flex-end; }
+.chat-page .msg-user .msg-bubble { background: var(--accent); color: #fff; border-top-right-radius: 4px; }
+.chat-page .msg-error .msg-bubble { border-color: var(--overdue); }
+.msg-avatar { flex-shrink: 0; width: 40px; height: 40px; }
+
+.starters { list-style: none; margin: 0 0 .75rem; padding: 0 0 0 3.125rem; display: flex; flex-wrap: wrap; gap: .5rem; }
+@media (max-width: 40rem) { .starters { padding-left: 0; } }
+.starters form { margin: 0; }
+.starter {
+  display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .375rem 1rem;
+  border: 1px solid var(--info-border); border-radius: 999px; background: var(--info-bg);
+  color: var(--accent); font: inherit; font-size: .9375rem; font-weight: 600; text-decoration: none; cursor: pointer;
+  text-align: left; justify-content: flex-start;
+}
+.starter:hover { background: #dcebf8; }
+.starter svg { flex-shrink: 0; width: 18px; height: 18px; color: var(--accent); }
+
+.chat-page .chat-form { gap: .25rem; }
+.chat-input-wrap { position: relative; flex: 1; min-width: 0; display: flex; }
+.chat-input-wrap svg { position: absolute; left: .75rem; top: 50%; width: 20px; height: 20px; transform: translateY(-50%); color: var(--link); pointer-events: none; }
+.chat-input-wrap input { padding-left: 2.5rem; border-radius: 10px; }
+.chat-page .chat-input-row button { gap: .375rem; border-radius: 10px; }
+.chat-page .chat-input-row button svg { width: 18px; height: 18px; }
+.chat-ai-note { margin: .25rem 0 0; font-size: .875rem; }
+/* Phones: keep the question box at the bottom of the screen while reading answers. */
+@media (max-width: 40rem) {
+  .chat-page .chat-form {
+    position: sticky; bottom: 0; z-index: 4; margin: 0 -1rem -1rem; padding: .75rem 1rem;
+    background: #fff; border-top: 1px solid var(--border); box-shadow: 0 -4px 12px rgba(16, 48, 79, .08);
+  }
+  .chat-page .chat-input-row button { padding-left: .875rem; padding-right: .875rem; }
+}
+.chat-tips { margin: 0; }
+.chat-tips > summary { background: var(--accent); color: #fff; border-radius: 9px 9px 0 0; }
+.chat-tips:not([open]) > summary { border-radius: 9px; }
+.chat-tips > summary svg { color: #fff; }
+.chat-tips .tip-list { margin-top: 1rem; }

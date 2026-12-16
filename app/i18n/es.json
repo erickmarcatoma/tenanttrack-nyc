@@ -48,7 +48,7 @@
   "chat_log_label": "Conversación",
   "chat_assistant": "Asistente",
   "chat_you": "Usted",
-  "chat_welcome": "¡Hola! Puedo explicarle las violaciones de este edificio, decirle qué reparaciones están vencidas y ayudarle a escribir una carta a su arrendador. ¿Qué le gustaría saber?",
+  "chat_welcome": "¡Hola! Soy su asistente de TenantTrack. Puedo explicarle las violaciones de este edificio, decirle qué reparaciones están vencidas y ayudarle a escribir a su arrendador. Puede preguntarme cosas como:",
   "chat_input_label": "Su pregunta",
   "chat_placeholder": "p. ej. ¿Qué significa Clase C?",
   "chat_send": "Enviar",
@@ -146,5 +146,16 @@
   "tip_specific": "Sea claro y específico sobre cada problema.",
   "tip_numbers": "Mantenga los números de violación para que su arrendador pueda buscarlos.",
   "tip_tone": "Use un tono cortés y profesional.",
-  "tip_certified": "Guarde una copia y envíela por correo certificado con acuse de recibo."
+  "tip_certified": "Guarde una copia y envíela por correo certificado con acuse de recibo.",
+  "chat_intro": "Obtenga respuestas sobre las violaciones de este edificio, las reparaciones y qué hacer.",
+  "chat_building": "Edificio",
+  "chat_q_meaning": "¿Qué significan estas violaciones?",
+  "chat_q_repair": "¿Qué debo hacer con una reparación?",
+  "chat_q_letter": "¿Cómo escribo una carta?",
+  "chat_q_urgent": "¿Qué violaciones son más urgentes?",
+  "chat_ai_note": "Las respuestas son generadas por IA y pueden tener errores. No es asesoría legal.",
+  "chat_tips_heading": "Consejos útiles",
+  "chat_tip_specific": "Sea específico, por ejemplo: “¿Qué significa Clase C?”",
+  "chat_tip_topics": "Puede preguntar sobre reparaciones, violaciones, plazos o el estado de su edificio.",
+  "chat_tip_report": "Para ver la lista completa, consulte el informe del edificio."
 }
