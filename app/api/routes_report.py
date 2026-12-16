@@ -3,6 +3,7 @@
 import logging
 from collections import Counter
 from datetime import date
+from typing import Annotated
 from urllib.parse import urlencode
 
 import httpx
@@ -16,6 +17,7 @@ from app.data import hpd_client, nyc311_client
 from app.db.session import alerts_enabled
 from app.i18n import normalize, translator
 from app.logging_config import log_upstream_error
+from app.rules import overdue as overdue_rules
 from app.rules.deadlines import class_label
 from app.rules.overdue import RepairStatus, evaluate_violation
 
@@ -175,33 +177,65 @@ async def letter_page(
     address: str = Query("", max_length=200),
     apartment: str = Query("", max_length=20),
     name: str = Query("", max_length=100),
+    landlord: str = Query("", max_length=100),
+    letter_date: Annotated[date | None, Query(alias="date")] = None,
     violation: str | None = Query(None, pattern=r"^\d{1,12}$"),
+    v: Annotated[list[str] | None, Query(max_length=500)] = None,
+    picked: str = Query("", pattern=r"^1?$"),
     lang: str = "en",
 ):
     lang = normalize(lang)
+    t = translator(lang)
     violations = await _violations(bin_)
+
+    # Which violations go in the letter: the boxes the tenant ticked, else the one they
+    # came from, else every overdue one (draft_letter's default).
+    if picked:
+        selected = {x for x in v or [] if x.isdigit()}
+    elif violation:
+        selected = {violation}
+    else:
+        selected = None
     letter = draft_letter(
         address=address,
         violations=violations,
         lang=lang,
         apartment=apartment,
         tenant_name=name,
-        violation_ids={violation} if violation else None,
+        violation_ids=selected,
+        letter_date=letter_date,
+        landlord=landlord,
     )
+
+    choices = []
+    for viol in violations:
+        ev = evaluate_violation(viol)
+        if ev.status == RepairStatus.CLOSED:
+            continue
+        checked = viol.violation_id in selected if selected is not None else (
+            ev.status == RepairStatus.OVERDUE
+        )
+        choices.append({"v": viol, "eval": ev, "checked": checked})
+    choices.sort(key=lambda c: (_STATUS_ORDER[c["eval"].status], -c["eval"].days_overdue))
+
     return templates.TemplateResponse(
         request,
         "letter.html",
         {
             "lang": lang,
-            "t": translator(lang),
+            "t": t,
             "bin": bin_,
             "bbl": bbl,
             "address": address,
             "apartment": apartment,
             "name": name,
+            "landlord": landlord,
+            "letter_date": (letter_date or overdue_rules.date.today()).isoformat(),
             "violation": violation,
+            "choices": choices,
             "letter": letter,
             "report_url": report_url(bin_, bbl, address, lang),
+            "chat_url": chat_url(bin_, bbl, address, lang),
         },
     )
 

@@ -267,3 +267,36 @@ def test_overdue_card_shows_deadline_and_days_late_in_red(client):
     assert '<p class="details late">' in html
     assert "295 days late" in html
     assert "What does this mean?" in html
+
+
+def test_letter_fills_in_landlord_and_date(client):
+    html = client.get(
+        "/building/3000001/letter",
+        params={"landlord": "ABC Management", "date": "2026-12-01", "name": "Ana Diaz"},
+    ).text
+    assert "To: ABC Management" in html
+    assert "Dear ABC Management," in html
+    assert "Dec 1, 2026" in html
+    assert 'value="2026-12-01"' in html
+
+
+def test_letter_uses_ticked_violations(client):
+    # By default only the overdue one is in the letter and ticked.
+    html = client.get("/building/3000001/letter").text
+    assert "Violation #15001001" in html and "Violation #15001002" not in html
+    assert 'value="15001001" checked' in html
+    assert 'value="15001002">' in html
+    # Closed violations are not offered.
+    assert 'value="15001003"' not in html
+    html = client.get(
+        "/building/3000001/letter", params={"picked": "1", "v": ["15001002"]}
+    ).text
+    assert "Violation #15001002" in html and "Violation #15001001" not in html
+
+
+def test_letter_page_has_print_and_certified_mail_tip(client):
+    html = client.get("/building/3000001/letter").text
+    assert "data-print" in html
+    assert "certified mail" in html
+    es = client.get("/building/3000001/letter", params={"lang": "es"}).text
+    assert "correo certificado" in es and "Imprimir" in es

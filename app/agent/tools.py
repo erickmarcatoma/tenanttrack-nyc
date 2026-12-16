@@ -156,9 +156,9 @@ LETTER_TEMPLATES = {
     "en": {
         "body": (
             "{today}\n\n"
-            "To: Owner / Managing Agent\n"
+            "To: {landlord_to}\n"
             "Re: Open HPD violations at {address}{apt}\n\n"
-            "Dear Owner or Managing Agent,\n\n"
+            "Dear {landlord_dear},\n\n"
             "I am a tenant at {address}{apt}. The NYC Department of Housing Preservation "
             "and Development (HPD) has issued the following open violations for this "
             "building, which still need to be repaired:\n\n"
@@ -177,13 +177,15 @@ LETTER_TEMPLATES = {
         "item_apt": ", apt. {apt}",
         "none": "- (No overdue violations selected.)",
         "name": "[Your name]",
+        "landlord_to": "Owner / Managing Agent",
+        "landlord_dear": "Owner or Managing Agent",
     },
     "es": {
         "body": (
             "{today}\n\n"
-            "Para: Propietario / Agente administrador\n"
+            "Para: {landlord_to}\n"
             "Asunto: Violaciones abiertas de HPD en {address}{apt}\n\n"
-            "Estimado propietario o agente administrador:\n\n"
+            "Estimado/a {landlord_dear}:\n\n"
             "Soy inquilino/a en {address}{apt}. El Departamento de Preservación y "
             "Desarrollo de la Vivienda de NYC (HPD) ha emitido las siguientes violaciones "
             "abiertas para este edificio, que todavía deben repararse:\n\n"
@@ -202,6 +204,8 @@ LETTER_TEMPLATES = {
         "item_apt": ", apto. {apt}",
         "none": "- (No se seleccionaron violaciones vencidas.)",
         "name": "[Su nombre]",
+        "landlord_to": "Propietario / Agente administrador",
+        "landlord_dear": "propietario o agente administrador",
     },
 }
 
@@ -214,6 +218,8 @@ def draft_letter(
     tenant_name: str = "",
     violation_ids: set[str] | None = None,
     today: date | None = None,
+    landlord: str = "",
+    letter_date: date | None = None,
 ) -> str:
     """Draft a landlord letter.
 
@@ -222,7 +228,9 @@ def draft_letter(
     """
     lang = lang if lang in LETTER_TEMPLATES else "en"
     tpl = LETTER_TEMPLATES[lang]
-    today = today or date.today()
+    # `today` drives the overdue math (None: the rules' own today); `letter_date` is the
+    # date printed at the top, which the tenant can change.
+    letter_date = letter_date or today or date.today()
 
     lines = []
     for v in violations:
@@ -253,9 +261,11 @@ def draft_letter(
         )
 
     return tpl["body"].format(
-        today=format_date(today, lang),
+        today=format_date(letter_date, lang),
         address=address or "[Building address]",
         apt=tpl["apt"].format(apt=apartment) if apartment else "",
         items="\n".join(lines) or tpl["none"],
         tenant_name=tenant_name or tpl["name"],
+        landlord_to=landlord or tpl["landlord_to"],
+        landlord_dear=landlord or tpl["landlord_dear"],
     )
