@@ -1,6 +1,6 @@
 {
   "app_name": "TenantTrack NYC",
-  "home_heading": "¿Qué problemas hay en su edificio?",
+  "home_heading": "Sepa qué pasa en su edificio.",
   "tagline": "Vea las reparaciones pendientes en su edificio y qué puede hacer.",
   "address_label": "Su dirección en NYC",
   "address_placeholder": "p. ej. 123 Main St, Brooklyn",
@@ -91,5 +91,22 @@
   "offline_text": "Esta página aún no está guardada en este dispositivo. Los informes que abrió recientemente funcionan sin conexión.",
   "offline_saved_reports": "Informes guardados",
   "offline_none_saved": "Aún no hay informes guardados. Abra el informe de un edificio con conexión para guardarlo aquí.",
-  "offline_retry": "Intentar de nuevo"
+  "offline_retry": "Intentar de nuevo",
+  "home_badge": "Información de edificios de NYC",
+  "home_intro": "Vea las violaciones de HPD, las quejas al 311 y qué reparaciones están atrasadas, con datos públicos de NYC.",
+  "address_example": "Ejemplo: 123 Main Street, Brooklyn",
+  "discover_heading": "¿Qué puede encontrar?",
+  "discover_hpd_title": "Violaciones de HPD",
+  "discover_hpd_text": "Las violaciones oficiales de vivienda de su edificio y cuáles pasaron el plazo legal.",
+  "discover_311_title": "Quejas al 311",
+  "discover_311_text": "Quejas de vivienda que los vecinos presentaron al 311 en el último año.",
+  "discover_letter_title": "Carta al propietario",
+  "discover_letter_text": "Una carta lista para enviar con las reparaciones atrasadas.",
+  "trust_public_title": "Datos públicos.",
+  "trust_public_text": "De los datos abiertos de HPD y 311 de NYC.",
+  "trust_affiliation_title": "No afiliado con NYC, HPD ni 311.",
+  "trust_affiliation_text": "Los datos pueden no estar al día.",
+  "trust_legal_title": "No es asesoría legal.",
+  "trust_legal_text": "Use esta información con responsabilidad.",
+  "language_label": "Idioma"
 }

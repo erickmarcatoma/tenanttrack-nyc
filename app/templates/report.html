@@ -1,5 +1,6 @@
 {% extends "base.html" %}
 {% block title %}{{ address or t('report_title') }} · {{ t('app_name') }}{% endblock %}
+{% block main_attrs %} class="has-fab"{% endblock %}
 {% block content %}
 <p class="eyebrow">{{ t('report_title') }}</p>
 <h1>{{ address or (t('building') ~ ' ' ~ bin) }}</h1>

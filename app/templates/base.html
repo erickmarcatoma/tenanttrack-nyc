@@ -28,16 +28,19 @@
       <span>{{ t('app_name') }}</span>
     </a>
     {% block lang_switch %}
-    {% set other = 'es' if lang == 'en' else 'en' %}
-    <a class="lang-switch" href="{{ request.url.include_query_params(lang=other) }}" lang="{{ other }}">{{ t('switch_language') }}</a>
+    <nav class="lang-toggle" aria-label="{{ t('language_label') }}">
+      <a href="{{ request.url.include_query_params(lang='en') }}" lang="en" hreflang="en"{% if lang == 'en' %} aria-current="true"{% endif %}>English</a>
+      <a href="{{ request.url.include_query_params(lang='es') }}" lang="es" hreflang="es"{% if lang == 'es' %} aria-current="true"{% endif %}>Español</a>
+    </nav>
     {% endblock %}
   </header>
   <p class="offline-note" role="status" data-saved-text="{{ t('offline_saved_at') }}">{{ t('offline_note') }}</p>
-  <main id="main">
+  <main id="main"{% block main_attrs %}{% endblock %}>
     {% block content %}{% endblock %}
   </main>
   <footer class="site-footer">
-    <p>{{ t('disclaimer') }}</p>
+    {% block footer_text %}<p>{{ t('disclaimer') }}</p>{% endblock %}
   </footer>
+  <div class="skyline-band" aria-hidden="true"></div>
 </body>
 </html>

@@ -36,9 +36,9 @@ def client(monkeypatch, hpd_rows, complaint_rows):
     return TestClient(app)
 
 
-def test_home_heading_is_a_question(client):
-    assert "What&#39;s wrong in your building?" in client.get("/").text
-    assert "Qué problemas hay en su edificio" in client.get("/?lang=es").text
+def test_home_heading(client):
+    assert "Know what&#39;s happening in your building." in client.get("/").text
+    assert "Sepa qué pasa en su edificio" in client.get("/?lang=es").text
 
 
 def test_report_leads_with_overdue_summary_and_address(client):
@@ -218,5 +218,6 @@ def test_report_links_to_chat(client):
 def test_search_error_is_linked_to_the_address_field(client):
     html = client.get("/", params={"error": "1"}).text
     assert 'id="address-error" role="alert"' in html
-    assert 'aria-invalid="true" aria-describedby="address-error"' in html
+    assert 'aria-describedby="address-example address-error"' in html
+    assert 'aria-invalid="true"' in html
     assert "aria-invalid" not in client.get("/").text
