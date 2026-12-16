@@ -277,7 +277,7 @@ Already done on `main`: project scaffold, search page, building report, letter p
 - [x] Re-run the checks and mark them fixed
 
 **Day 40: Launch**
-- [ ] Update the README with screenshots, the live link, and what you learned
+- [x] Update the README with screenshots, the live link, and what you learned
 - [ ] Merge the branch and delete it
 - [ ] Share the link on LinkedIn and in your job application 🎉
 
