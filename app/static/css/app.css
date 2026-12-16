@@ -444,3 +444,29 @@ button.secondary, .button.secondary { color: var(--link); border-color: var(--li
 .alerts-intro svg { color: var(--link); }
 .note { background: var(--info-bg); }
 .note svg { color: var(--link); }
+
+/* Icon and control details from the mockup */
+.tile { gap: 1rem; }
+.tile svg { width: 44px; height: 44px; }
+.tile > span { padding-left: 1rem; border-left: 1px solid rgba(0, 0, 0, .08); }
+.tile .tile-n { color: var(--accent); font-size: 1.875rem; }
+.tile .tile-label { font-size: 1rem; }
+@media (max-width: 30rem) {
+  .tile { gap: .25rem; }
+  .tile svg { width: 26px; height: 26px; }
+  .tile > span { padding-left: 0; border-left: 0; }
+  .tile .tile-n { font-size: 1.5rem; }
+  .tile .tile-label { font-size: .8125rem; }
+}
+.report .card-actions .button.secondary {
+  gap: .375rem; border-width: 1.5px; border-color: #7da7e3; border-radius: 8px; background: #fff;
+}
+.report .card-actions .button.secondary:hover { background: var(--info-bg); }
+.report .card-actions svg { width: 20px; height: 20px; margin-right: 0; }
+.sort-form label { font-weight: 600; color: var(--accent); }
+.sort-form select {
+  appearance: none; -webkit-appearance: none; min-width: 10rem; padding: .25rem 2.5rem .25rem .875rem;
+  border: 1.5px solid #7b8ba3; border-radius: 8px; color: var(--accent); font-weight: 600;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%2315396a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right .75rem center / 18px;
+}
+.tile-on_time svg { color: var(--ok); }

@@ -122,7 +122,7 @@
   "building_info": "Building information",
   "what_does_this_mean": "What does this mean?",
   "overdue_explainer": "Each HPD violation has a legal deadline to fix it, based on its class: 30 days for hazardous (Class B), 90 days for non-hazardous (Class A), and 24 hours for most immediately hazardous ones (Class C; a few, like mold or lead paint, get 14 to 21 days). Overdue means the deadline has passed and HPD still lists the violation as open.",
-  "sort_label": "Sort by",
+  "sort_label": "Sort by:",
   "sort_urgent": "Most urgent",
   "sort_recent": "Most recent",
   "sort_apply": "Sort",
