@@ -12,6 +12,8 @@
   --ok: #2b6a2f;
   --ok-bg: #e6f2e6;
   --border: #d0d5dc;
+  /* Form field borders need 3:1 against the page (WCAG 1.4.11). */
+  --input-border: #6b7480;
   --focus: #ffbf47;
 }
 
@@ -27,7 +29,8 @@ body {
 }
 
 a { color: var(--accent); }
-:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+/* Two-tone ring: yellow shows on the blue header, black shows on white (WCAG 1.4.11). */
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 0; box-shadow: 0 0 0 6px #0b0c0c; }
 
 .skip-link { position: absolute; left: -999px; }
 .skip-link:focus { left: 1rem; top: 1rem; background: #fff; padding: .5rem; z-index: 10; }
@@ -55,7 +58,7 @@ h2 { font-size: 1.25rem; margin: 1.5rem 0 .75rem; }
 label { font-weight: 600; }
 input, textarea {
   font: inherit; font-size: 1rem; padding: .75rem;
-  border: 2px solid var(--border); border-radius: 6px; width: 100%;
+  border: 2px solid var(--input-border); border-radius: 6px; width: 100%;
 }
 button, .button {
   display: inline-flex; justify-content: center; align-items: center;
