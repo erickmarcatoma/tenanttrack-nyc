@@ -4,13 +4,20 @@
   --muted: #555;
   --bg: #fff;
   --surface: #f5f7fa;
-  --accent: #1f4e79;
-  --overdue: #a4161a;
-  --overdue-bg: #fbe9e9;
+  --accent: #15396a;
+  --link: #1d5fbf;
+  --info-bg: #eef4fc;
+  --info-border: #c9dbf3;
+  --chip-bg: #e8eef7;
+  --overdue: #b42318;
+  --overdue-line: #d93025;
+  --overdue-bg: #fdecec;
   --due-soon: #8a5300;
-  --due-soon-bg: #fdf0dc;
-  --ok: #2b6a2f;
-  --ok-bg: #e6f2e6;
+  --due-soon-bg: #fff4e0;
+  --due-soon-line: #f0a020;
+  --ok: #1e7b34;
+  --ok-line: #2e9e44;
+  --ok-bg: #e8f6ec;
   --border: #d0d5dc;
   /* Form field borders need 3:1 against the page (WCAG 1.4.11). */
   --input-border: #6b7480;
@@ -28,7 +35,7 @@ body {
   background: var(--bg);
 }
 
-a { color: var(--accent); }
+a { color: var(--link); }
 /* Two-tone ring: yellow shows on the blue header, black shows on white (WCAG 1.4.11). */
 :focus-visible { outline: 3px solid var(--focus); outline-offset: 0; box-shadow: 0 0 0 6px #0b0c0c; }
 
@@ -365,3 +372,119 @@ select {
 }
 .note svg { flex-shrink: 0; width: 20px; height: 20px; color: var(--accent); }
 .note strong { color: var(--text); }
+
+/* Colors and shapes matched to the report mockup. Text colors keep 4.5:1; the bright
+   "-line" colors are only used for borders and icons next to text. */
+.lang-toggle { border: 0; background: rgba(255, 255, 255, .14); padding: 3px; }
+.lang-toggle a[aria-current] { background: #2563c9; color: #fff; }
+.back-link a { text-decoration: none; font-weight: 600; }
+.back-link a:hover { text-decoration: underline; }
+
+.summary-overdue { border: 1px solid #f5c2c0; }
+.summary-overdue .summary-icon { color: var(--overdue-line); }
+.summary-ok { border: 1px solid #b7e0c2; }
+.explainer summary {
+  display: inline-flex; gap: .375rem; min-height: 40px; padding: 0 .875rem; margin: .25rem 0;
+  background: #fff; border: 1px solid var(--info-border); border-radius: 999px; font-size: .9375rem;
+  color: var(--accent); list-style: none;
+}
+.explainer summary::-webkit-details-marker { display: none; }
+.explainer summary::before {
+  content: "i"; display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--link); color: #fff; font-size: .75rem; font-weight: 700; font-style: normal;
+}
+.explainer summary::after {
+  content: ""; width: .45rem; height: .45rem; margin-left: .125rem;
+  border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg);
+}
+.explainer[open] summary::after { transform: translateY(2px) rotate(-135deg); }
+
+.tile {
+  border: 1px solid; border-left-width: 6px; border-top-width: 1px; border-radius: 8px;
+  justify-content: flex-start; padding: .875rem 1rem; text-align: left;
+}
+.tile .tile-n { color: var(--text); }
+.tile svg { width: 36px; height: 36px; }
+.tile-overdue { border-color: #f5c2c0; border-left-color: var(--overdue-line); }
+.tile-overdue svg { color: var(--overdue-line); }
+.tile-due_soon { border-color: #f8dca6; border-left-color: var(--due-soon-line); }
+.tile-due_soon svg { color: var(--due-soon-line); }
+.tile-on_time { border-color: #b7e0c2; border-left-color: var(--ok-line); }
+.tile-on_time svg { color: var(--ok-line); }
+@media (max-width: 30rem) {
+  .tile { justify-content: center; padding: .625rem .25rem; text-align: center; }
+  .tile svg { width: 24px; height: 24px; }
+}
+
+.panel { background: var(--info-bg); border-color: var(--info-border); }
+.panel > summary svg { color: var(--accent); }
+.info-grid > div + div { border-left: 1px solid var(--info-border); padding-left: .75rem; }
+@media (max-width: 30rem) { .info-grid > div + div { border-left: 0; padding-left: 0; } }
+
+.chip { border: 0; background: var(--chip-bg); color: var(--accent); }
+.chip-n { background: #fff; }
+.chip[aria-current] { background: var(--accent); }
+
+.icon-heading svg, .tile-overdue svg { color: var(--overdue-line); }
+.icon-heading svg { color: var(--accent); }
+
+.status-overdue { border-left-color: var(--overdue-line); }
+.status-due_soon { border-left-color: var(--due-soon-line); }
+.status-on_time { border-left-color: var(--ok-line); }
+.badge { border: 1px solid; padding: .125rem .625rem; letter-spacing: .02em; }
+.status-overdue .badge { border-color: #f5c2c0; }
+.status-due_soon .badge { border-color: #f8dca6; }
+.status-on_time .badge { border-color: #b7e0c2; }
+.status-closed .badge { color: var(--muted); background: var(--surface); border-color: var(--border); }
+
+button.secondary, .button.secondary { color: var(--link); border-color: var(--link); }
+.report .card-actions svg { color: var(--link); }
+
+.alerts-signup { background: var(--info-bg); border: 1px solid var(--info-border); }
+.alerts-intro svg { color: var(--link); }
+.note { background: var(--info-bg); }
+.note svg { color: var(--link); }
+
+/* Icon and control details from the mockup */
+.tile { gap: 1rem; }
+.tile svg { width: 44px; height: 44px; }
+.tile > span { padding-left: 1rem; border-left: 1px solid rgba(0, 0, 0, .08); }
+.tile .tile-n { color: var(--accent); font-size: 1.875rem; }
+.tile .tile-label { font-size: 1rem; }
+@media (max-width: 30rem) {
+  .tile { gap: .25rem; }
+  .tile svg { width: 26px; height: 26px; }
+  .tile > span { padding-left: 0; border-left: 0; }
+  .tile .tile-n { font-size: 1.5rem; }
+  .tile .tile-label { font-size: .8125rem; }
+}
+.report .card-actions .button.secondary {
+  gap: .375rem; border-width: 1.5px; border-color: #7da7e3; border-radius: 8px; background: #fff;
+}
+.report .card-actions .button.secondary:hover { background: var(--info-bg); }
+.report .card-actions svg { width: 20px; height: 20px; margin-right: 0; }
+.sort-form label { font-weight: 600; color: var(--accent); }
+.sort-form select {
+  appearance: none; -webkit-appearance: none; min-width: 10rem; padding: .25rem 2.5rem .25rem .875rem;
+  border: 1.5px solid #7b8ba3; border-radius: 8px; color: var(--accent); font-weight: 600;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m6 9 6 6 6-6' fill='none' stroke='%2315396a' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") no-repeat right .75rem center / 18px;
+}
+.tile-on_time svg { color: var(--ok); }
+
+/* Overdue banner: "What does this mean?" sits top-right on wider screens (as in the mockup)
+   and drops under the text on phones. Opened, its explanation spans the full banner width. */
+.summary-overdue .summary-body {
+  display: grid; grid-template-columns: 1fr auto; column-gap: 1rem;
+  grid-template-areas: "head explain" "text explain" "action action";
+}
+.summary-overdue h2 { grid-area: head; }
+.summary-overdue .summary-text { grid-area: text; }
+.summary-overdue .explainer { grid-area: explain; align-self: start; margin: 0; }
+.summary-overdue .explainer[open] { grid-area: auto; grid-column: 1 / -1; margin-top: .5rem; }
+.summary-overdue .explainer[open] p { margin-top: .5rem; }
+.summary-overdue .summary-action { grid-area: action; justify-self: start; margin-top: .75rem; }
+.summary-overdue .explainer[open] ~ .summary-action { grid-area: auto; grid-column: 1 / -1; }
+@media (max-width: 40rem) {
+  .summary-overdue .summary-body { grid-template-columns: 1fr; grid-template-areas: "head" "text" "explain" "action"; }
+  .summary-overdue .explainer { margin-top: .25rem; }
+}
