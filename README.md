@@ -123,7 +123,7 @@ pytest
 - **Check the rules against real data.** I hand-checked 15 real violations against the city's own correct-by dates before trusting the deadline logic ([docs/rules-sources.md](docs/rules-sources.md)).
 - **Automated accessibility checks only see what you point them at.** CI was scanning only the home page. Scanning every page with test data, plus manual checks, found a focus outline and form borders that were too faint to see.
 - **Write the research plan before the code.** The [user research guide](docs/user-research.md) sets privacy rules for interviews, such as no names or addresses, and keeps practice interviews clearly separate from real tenant feedback.
-- **Plan for missing config in production.** The assistant once failed live because one environment variable was missing. Now `/healthz` reports which features are configured, and the debug steps are in the [runbook](docs/runbook.md).
+- **Make production problems easy to see.** The assistant once failed live because one environment variable was missing, while the page only said "unavailable". Now `/healthz` shows the deployed commit and which optional features are configured, and errors go to Sentry.
 
 ## Disclaimer
 
