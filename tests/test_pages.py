@@ -36,9 +36,9 @@ def client(monkeypatch, hpd_rows, complaint_rows):
     return TestClient(app)
 
 
-def test_home_heading_is_a_question(client):
-    assert "What&#39;s wrong in your building?" in client.get("/").text
-    assert "Qué problemas hay en su edificio" in client.get("/?lang=es").text
+def test_home_heading(client):
+    assert "Know what&#39;s happening in your building." in client.get("/").text
+    assert "Sepa qué pasa en su edificio" in client.get("/?lang=es").text
 
 
 def test_report_leads_with_overdue_summary_and_address(client):
@@ -218,5 +218,34 @@ def test_report_links_to_chat(client):
 def test_search_error_is_linked_to_the_address_field(client):
     html = client.get("/", params={"error": "1"}).text
     assert 'id="address-error" role="alert"' in html
-    assert 'aria-invalid="true" aria-describedby="address-error"' in html
+    assert 'aria-describedby="address-example address-error"' in html
+    assert 'aria-invalid="true"' in html
     assert "aria-invalid" not in client.get("/").text
+
+
+def test_report_shows_status_tiles_and_sorts_most_urgent_first(client):
+    html = client.get("/building/3000001").text
+    assert 'class="tile tile-overdue"><span class="tile-n">1</span>' in html
+    assert 'class="tile tile-on_time"><span class="tile-n">1</span>' in html
+    # Overdue heat first, then the on-time faucet, then the closed hallway.
+    assert html.index("provide heat") < html.index("leaky faucet") < html.index("paint public")
+
+
+def test_report_filters_by_status(client):
+    html = client.get("/building/3000001", params={"status": "on_time"}).text
+    assert "leaky faucet" in html
+    assert "provide heat" not in html
+    active = 'href="/building/3000001?lang=en&amp;status=on_time#violations-heading" aria-current'
+    assert active in html
+    assert client.get("/building/3000001", params={"status": "nope"}).status_code == 422
+
+
+def test_long_report_shows_first_ten_then_show_all(client, hpd_rows):
+    for i in range(12):
+        hpd_rows.append({**hpd_rows[1], "violationid": f"16000{i:03d}"})
+    html = client.get("/building/3000001").text
+    assert html.count('<li class="card ') == 10
+    assert "Showing 10 of 15" in html and "Show all 15" in html
+    html = client.get("/building/3000001", params={"show": "all"}).text
+    assert html.count('<li class="card ') == 15
+    assert "Show all" not in html

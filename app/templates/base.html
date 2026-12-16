@@ -21,23 +21,24 @@
   <header class="site-header">
     <a class="brand" href="/?lang={{ lang }}">
       <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
-        <path d="M3 11 12 4l9 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        <path d="M5 10v10h14V10" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
-        <path d="M10 20v-5h4v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+        <path fill="currentColor" fill-rule="evenodd" d="M3.5 21V10.5h1.5V9h2.5v1.5h1.5V21zM4.4 12.0h1.1v1.2h-1.1zM6.6 12.0h1.1v1.2h-1.1zM4.4 14.1h1.1v1.2h-1.1zM6.6 14.1h1.1v1.2h-1.1zM4.4 16.2h1.1v1.2h-1.1zM6.6 16.2h1.1v1.2h-1.1zM4.4 18.3h1.1v1.2h-1.1zM6.6 18.3h1.1v1.2h-1.1zM9.5 21V5l3-1V2.2h.8V4l1.7.6V21zM10.6 6.6h1.1v1.2h-1.1zM12.9 6.6h1.1v1.2h-1.1zM10.6 8.6h1.1v1.2h-1.1zM12.9 8.6h1.1v1.2h-1.1zM10.6 10.6h1.1v1.2h-1.1zM12.9 10.6h1.1v1.2h-1.1zM10.6 12.6h1.1v1.2h-1.1zM12.9 12.6h1.1v1.2h-1.1zM10.6 14.6h1.1v1.2h-1.1zM12.9 14.6h1.1v1.2h-1.1zM10.6 16.6h1.1v1.2h-1.1zM12.9 16.6h1.1v1.2h-1.1zM11.6 21v-2.6a.65.65 0 0 1 1.3 0V21zM16 21V9.6l4.5 1.4V21zM17.7 12.2h1.1v1.2h-1.1zM17.7 14.299999999999999h1.1v1.2h-1.1zM17.7 16.4h1.1v1.2h-1.1zM17.7 18.5h1.1v1.2h-1.1zM2 21h20v1.3H2z"/>
       </svg>
       <span>{{ t('app_name') }}</span>
     </a>
     {% block lang_switch %}
-    {% set other = 'es' if lang == 'en' else 'en' %}
-    <a class="lang-switch" href="{{ request.url.include_query_params(lang=other) }}" lang="{{ other }}">{{ t('switch_language') }}</a>
+    <nav class="lang-toggle" aria-label="{{ t('language_label') }}">
+      <a href="{{ request.url.include_query_params(lang='en') }}" lang="en" hreflang="en"{% if lang == 'en' %} aria-current="true"{% endif %}>English</a>
+      <a href="{{ request.url.include_query_params(lang='es') }}" lang="es" hreflang="es"{% if lang == 'es' %} aria-current="true"{% endif %}>Español</a>
+    </nav>
     {% endblock %}
   </header>
   <p class="offline-note" role="status" data-saved-text="{{ t('offline_saved_at') }}">{{ t('offline_note') }}</p>
-  <main id="main">
+  <main id="main"{% block main_attrs %}{% endblock %}>
     {% block content %}{% endblock %}
   </main>
   <footer class="site-footer">
-    <p>{{ t('disclaimer') }}</p>
+    {% block footer_text %}<p>{{ t('disclaimer') }}</p>{% endblock %}
   </footer>
+  <div class="skyline-band" aria-hidden="true"></div>
 </body>
 </html>

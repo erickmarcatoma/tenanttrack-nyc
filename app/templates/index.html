@@ -1,18 +1,70 @@
 {% extends "base.html" %}
+{% block main_attrs %} class="home"{% endblock %}
 {% block content %}
-<h1>{{ t('home_heading') }}</h1>
-<p class="lead">{{ t('tagline') }}</p>
+<section class="hero" aria-labelledby="home-heading">
+  <div class="hero-inner">
+    <p class="pill">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 21V5l7-2v18M11 9l9 3v9M2 21h20M7 8v1M7 12v1M7 16v1M15 14v1M15 17v1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      {{ t('home_badge') }}
+    </p>
+    <h1 id="home-heading">{{ t('home_heading') }}</h1>
+    <p class="lead">{{ t('home_intro') }}</p>
+  </div>
+</section>
 
-{% if error %}
-<p class="error" id="address-error" role="alert">{{ t('not_found') }}</p>
-{% endif %}
+<div class="search-card">
+  {% if error %}
+  <p class="error" id="address-error" role="alert">{{ t('not_found') }}</p>
+  {% endif %}
+  <form class="search" action="/search" method="get">
+    <input type="hidden" name="lang" value="{{ lang }}">
+    <label for="address">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" fill="currentColor"/><circle cx="12" cy="9.5" r="2.5" fill="#fff"/></svg>
+      {{ t('address_label') }}
+    </label>
+    <input id="address" name="address" type="text" required minlength="3" maxlength="200"
+           autocomplete="street-address" placeholder="{{ t('address_placeholder') }}"
+           aria-describedby="address-example{% if error %} address-error{% endif %}"
+           {% if error %}aria-invalid="true"{% endif %}>
+    <button type="submit">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="m15.5 15.5 5 5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+      {{ t('search_button') }}
+    </button>
+    <p class="details" id="address-example">{{ t('address_example') }}</p>
+  </form>
+</div>
 
-<form class="search" action="/search" method="get">
-  <input type="hidden" name="lang" value="{{ lang }}">
-  <label for="address">{{ t('address_label') }}</label>
-  <input id="address" name="address" type="text" required minlength="3" maxlength="200"
-         autocomplete="street-address" placeholder="{{ t('address_placeholder') }}"
-         {% if error %}aria-invalid="true" aria-describedby="address-error"{% endif %}>
-  <button type="submit">{{ t('search_button') }}</button>
-</form>
+<section class="discover" aria-labelledby="discover-heading">
+  <h2 id="discover-heading" class="rule-heading"><span>{{ t('discover_heading') }}</span></h2>
+  <ul class="feature-list">
+    <li class="feature">
+      <span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M9 4h6v3H9zM7 5H5v16h14V5h-2M8 11h1M11 11h5M8 15h1M11 15h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div><h3>{{ t('discover_hpd_title') }}</h3><p>{{ t('discover_hpd_text') }}</p></div>
+    </li>
+    <li class="feature">
+      <span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4zM8 9h8M8 12h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <div><h3>{{ t('discover_311_title') }}</h3><p>{{ t('discover_311_text') }}</p></div>
+    </li>
+    <li class="feature">
+      <span class="feature-icon"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18v12H3zM3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></span>
+      <div><h3>{{ t('discover_letter_title') }}</h3><p>{{ t('discover_letter_text') }}</p></div>
+    </li>
+  </ul>
+</section>
+
+<ul class="trust-strip">
+  <li>
+    <svg class="trust-ok" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5z" fill="currentColor"/><path d="m8.5 12 2.5 2.5 4.5-5" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <p><strong>{{ t('trust_public_title') }}</strong> {{ t('trust_public_text') }}</p>
+  </li>
+  <li>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+    <p><strong>{{ t('trust_affiliation_title') }}</strong> {{ t('trust_affiliation_text') }}</p>
+  </li>
+  <li>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 11v6M12 7.5v.5" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+    <p><strong>{{ t('trust_legal_title') }}</strong> {{ t('trust_legal_text') }}</p>
+  </li>
+</ul>
 {% endblock %}
+{% block footer_text %}{% endblock %}

@@ -1,6 +1,8 @@
 """Building report and landlord letter pages."""
 
 import logging
+from collections import Counter
+from datetime import date
 from urllib.parse import urlencode
 
 import httpx
@@ -47,6 +49,22 @@ def letter_url(
     return f"/building/{bin_}/letter?{urlencode(params)}"
 
 
+REPORT_PAGE_SIZE = 10
+_STATUS_ORDER = {
+    RepairStatus.OVERDUE: 0,
+    RepairStatus.DUE_SOON: 1,
+    RepairStatus.ON_TIME: 2,
+    RepairStatus.UNKNOWN: 3,
+    RepairStatus.CLOSED: 4,
+}
+
+
+def _sort_key(row):
+    """Most urgent first: overdue (latest first), then by deadline."""
+    ev = row["eval"]
+    return (_STATUS_ORDER[ev.status], -ev.days_overdue, ev.deadline or date.max)
+
+
 @router.get("/building/{bin_}", response_class=HTMLResponse)
 async def building_report(
     request: Request,
@@ -54,6 +72,8 @@ async def building_report(
     bbl: str | None = Query(None, pattern=r"^\d{10}$"),
     address: str = Query("", max_length=200),
     lang: str = "en",
+    status: str = Query("all", pattern=r"^(all|overdue|due_soon|on_time)$"),
+    show: str = Query("", pattern=r"^(all)?$"),
 ):
     lang = normalize(lang)
     t = translator(lang)
@@ -79,7 +99,24 @@ async def building_report(
                 "chat_url": chat_url(bin_, bbl, address, lang, v.violation_id),
             }
         )
-    rows.sort(key=lambda r: (r["eval"].status != RepairStatus.OVERDUE, -r["eval"].days_overdue))
+    rows.sort(key=_sort_key)
+    counts = Counter(r["eval"].status.value for r in rows)
+
+    # Long lists: filter by status (plain links, no JavaScript) and show the first few.
+    shown = rows if status == "all" else [r for r in rows if r["eval"].status == status]
+    shown_total = len(shown)
+    if show != "all":
+        shown = shown[:REPORT_PAGE_SIZE]
+    base = report_url(bin_, bbl, address, lang)
+    filters = [
+        {
+            "key": key,
+            "count": len(rows) if key == "all" else counts.get(key, 0),
+            "url": base if key == "all" else f"{base}&{urlencode({'status': key})}",
+        }
+        for key in ("all", "overdue", "due_soon", "on_time")
+    ]
+    show_all_url = f"{base}&{urlencode({'status': status, 'show': 'all'})}#violations-heading"
 
     overdue = sum(1 for r in rows if r["eval"].status == RepairStatus.OVERDUE)
     if overdue == 1:
@@ -96,7 +133,13 @@ async def building_report(
             "bin": bin_,
             "bbl": bbl,
             "address": address,
-            "rows": rows,
+            "rows": shown,
+            "total": len(rows),
+            "shown_total": shown_total,
+            "counts": counts,
+            "filters": filters,
+            "status_filter": status,
+            "show_all_url": show_all_url,
             "complaints": complaints,
             "overdue": overdue,
             "summary": summary,
