@@ -10,6 +10,7 @@ class Settings(BaseSettings):
 
     app_env: str = "development"
     log_level: str = "INFO"
+    sentry_dsn: str = ""
 
     nyc_open_data_app_token: str = ""
     nyc_open_data_base_url: str = "https://data.cityofnewyork.us/resource"
@@ -21,8 +22,11 @@ class Settings(BaseSettings):
     llm_api_key: str = ""
     llm_model: str = ""
 
-    smtp_url: str = ""
+    smtp_url: str = ""  # e.g. smtp://user:password@smtp.example.com:587
+    alerts_from_email: str = ""
     sms_api_key: str = ""
+    # Used to build unsubscribe links in alert emails.
+    public_base_url: str = "https://tenanttrack-nyc.vercel.app"
 
     cache_ttl_seconds: int = 3600
 

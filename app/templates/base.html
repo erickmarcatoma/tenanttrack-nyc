@@ -7,8 +7,13 @@
   <meta name="description" content="{{ t('tagline') }}">
   <link rel="manifest" href="/static/manifest.json">
   <meta name="theme-color" content="#1f4e79">
+  <link rel="icon" href="/static/icons/icon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/static/icons/apple-touch-icon.png">
+  <meta name="apple-mobile-web-app-title" content="TenantTrack">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
   <link rel="stylesheet" href="/static/css/app.css">
-  <script src="https://unpkg.com/htmx.org@2.0.3" defer></script>
+  <script src="/static/js/htmx.min.js" defer></script>
   <script src="/static/js/app.js" defer></script>
 </head>
 <body>
@@ -22,9 +27,12 @@
       </svg>
       <span>{{ t('app_name') }}</span>
     </a>
+    {% block lang_switch %}
     {% set other = 'es' if lang == 'en' else 'en' %}
     <a class="lang-switch" href="{{ request.url.include_query_params(lang=other) }}" lang="{{ other }}">{{ t('switch_language') }}</a>
+    {% endblock %}
   </header>
+  <p class="offline-note" role="status" data-saved-text="{{ t('offline_saved_at') }}">{{ t('offline_note') }}</p>
   <main id="main">
     {% block content %}{% endblock %}
   </main>

@@ -4,7 +4,7 @@ from datetime import date
 import pytest
 from fastapi.testclient import TestClient
 
-from app.config import Settings
+from app.config import Settings, get_settings
 from app.data.geoclient import parse_search_response, search
 from app.data.hpd_client import parse_violations
 from app.data.nyc311_client import get_recent_complaints, parse_complaints
@@ -86,8 +86,27 @@ def test_home_page_renders_in_both_languages():
     assert es.status_code == 200 and "Revisar mi edificio" in es.text
 
 
-def test_healthz():
-    assert TestClient(app).get("/healthz").json() == {"status": "ok"}
+def test_healthz(monkeypatch):
+    monkeypatch.setenv("DATABASE_URL", "")
+    monkeypatch.setenv("SMTP_URL", "")
+    monkeypatch.delenv("VERCEL_GIT_COMMIT_SHA", raising=False)
+    get_settings.cache_clear()
+    try:
+        assert TestClient(app).get("/healthz").json() == {
+            "status": "ok",
+            "alerts_enabled": False,
+            "email_configured": False,
+            "commit": "unknown",
+        }
+        monkeypatch.setenv("DATABASE_URL", "postgresql://user:secret@host/db")
+        monkeypatch.setenv("VERCEL_GIT_COMMIT_SHA", "506e5b2abcdef")
+        get_settings.cache_clear()
+        body = TestClient(app).get("/healthz").json()
+        assert body["alerts_enabled"] is True
+        assert body["commit"] == "506e5b2"
+        assert "secret" not in str(body)
+    finally:
+        get_settings.cache_clear()
 
 
 def test_report_rejects_invalid_bin():

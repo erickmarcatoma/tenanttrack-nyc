@@ -9,6 +9,7 @@ from fastapi.responses import HTMLResponse, RedirectResponse
 from app.api import templates
 from app.data import geoclient
 from app.i18n import normalize, translator
+from app.logging_config import log_upstream_error
 
 router = APIRouter()
 log = logging.getLogger(__name__)
@@ -24,13 +25,22 @@ def home(request: Request, lang: str = "en", error: bool = False):
     )
 
 
+@router.get("/offline", response_class=HTMLResponse, include_in_schema=False)
+def offline(request: Request, lang: str = "en"):
+    # Saved by the service worker and shown when a page isn't cached and there's no connection.
+    lang = normalize(lang)
+    return templates.TemplateResponse(
+        request, "offline.html", {"lang": lang, "t": translator(lang)}
+    )
+
+
 @router.get("/search")
 async def search(address: str = Query(..., min_length=3, max_length=200), lang: str = "en"):
     lang = normalize(lang)
     try:
         results = await geoclient.search(address)
-    except Exception:
-        log.exception("Geoclient lookup failed")
+    except Exception as exc:
+        log_upstream_error(log, "NYC Geoclient", exc)
         results = []
     if not results:
         return RedirectResponse(f"/?lang={lang}&error=1", status_code=303)

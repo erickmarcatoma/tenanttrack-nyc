@@ -11,18 +11,18 @@ Solo hobby build. **1 day = one work session of about 2 hours.** At 5 sessions a
 
 ## Progress
 
-**Days done: 7 of 40** · Current: **Day 8** (start recruiting tenants) · Next: **Day 9** (`feat/observability`)
+**Days done: 24 of 40** · Current: **Day 25** (`feat/alerts` code is in review; next: set up the database and email provider) · Also open: **Day 8** (send tenant outreach), **Days 31–33** (`feat/offline-pwa` in review; needs a phone install check)
 
 | Branch | Days | Status |
 | --- | --- | --- |
 | `feat/rules-verify` | 1–4 | ✅ Merged and deleted |
-| `chore/deploy` | 5–7 | ✅ Live and merged (delete branch) |
-| `docs/research-and-audit` | 8 | ⬜ |
-| `feat/observability` | 9–11 | ⬜ |
-| `feat/ai-agent` | 12–19 | ⬜ |
-| `feat/chat-ui` | 20–24 | ⬜ |
-| `feat/alerts` | 25–30 | ⬜ |
-| `feat/offline-pwa` | 31–33 | ⬜ |
+| `chore/deploy` | 5–7 | ✅ Merged and deleted |
+| `docs/research-and-audit` | 8 | 🟡 Guide and practice interviews done; outreach not sent |
+| `feat/observability` | 9–11 | ✅ Merged and deleted |
+| `feat/ai-agent` | 12–19 | ✅ Merged and deleted |
+| `feat/chat-ui` | 20–24 | ✅ Merged |
+| `feat/alerts` | 25–30 | 🟡 Code and tests done; needs Postgres, SMTP, and Actions secrets |
+| `feat/offline-pwa` | 31–33 | 🟡 Code and tests done; needs phone install check and Lighthouse on the preview |
 | `docs/research-and-audit` | 34–40 | ⬜ |
 
 Already done on `main`: project scaffold, search page, building report, letter page, rules engine (with draft deadlines), CI, and docs templates.
@@ -36,7 +36,7 @@ Already done on `main`: project scaffold, search page, building report, letter p
 | 2 | 8 | `docs/research-and-audit` | Interview recruiting started |
 | 2–3 | 9–11 | `feat/observability` | Logs, errors, and uptime monitoring |
 | 3–4 | 12–19 | `feat/ai-agent` | Working AI agent with 3 tools |
-| 5 | 20–24 | `feat/chat-ui` | Chat screen in the app |
+| 5 | 20–24 | `feat/chat-ui` | ✅ Chat screen in the app |
 | 6 | 25–30 | `feat/alerts` | Email alerts on status changes |
 | 7 | 31–33 | `feat/offline-pwa` | Installable, works offline |
 | 7–8 | 34–40 | `docs/research-and-audit` | 5 interviews, accessibility audit, launch |
@@ -119,8 +119,8 @@ Already done on `main`: project scaffold, search page, building report, letter p
 
 **Day 11: Document and merge**
 - [x] Add an "Alerts and dashboards" section to `docs/runbook.md`
-- [ ] After deployment, verify a production Sentry test event appears
-- [ ] Open a PR; merge after required CI checks pass
+- [x] After deployment, verify a production Sentry test event appears
+- [x] Open a PR; merge after required CI checks pass ([PR #3](https://github.com/erickmarcatoma/tenanttrack-nyc/pull/3))
 - [ ] Delete the branch after merge
 
 ✅ **Done when:** you'd hear about an outage before a user tells you.
@@ -130,38 +130,39 @@ Already done on `main`: project scaffold, search page, building report, letter p
 ## Weeks 3–4: `feat/ai-agent`
 
 **Day 12: Pick the LLM**
-- [ ] Choose an LLM API that supports tool calling
-- [ ] Add `LLM_API_KEY` and `LLM_MODEL` to `.env` and the host
-- [ ] Make one simple API call from a script to confirm it works
+- [x] Choose the Gemini API with function-calling support
+- [x] Set `LLM_MODEL=gemini-3.5-flash-lite` in `.env.example` and document local/host setup
+- [x] Configure the Gemini `LLM_API_KEY` and `LLM_MODEL` locally and in Vercel
+- [x] Make one simple Gemini API call with `py -m app.llm_smoke_test` to confirm credentials work
 
 **Day 13: Tool definitions**
-- [ ] Write the JSON schema for `lookup_violations`, `check_deadlines`, and `draft_letter`
-- [ ] Make `check_deadlines` accept a BIN (fetch, then evaluate)
+- [x] Write Gemini function declarations for `lookup_violations`, `check_deadlines`, and `draft_letter`
+- [x] Make `check_deadlines` accept a BIN (fetch, then evaluate)
 
 **Day 14: The agent loop**
-- [ ] Build the loop in `app/agent/agent.py`: send a message, run the tool calls, send the results, repeat (max 6 steps)
-- [ ] Log each tool call
+- [x] Build the loop in `app/agent/agent.py`: send a message, run the tool calls, send the results, repeat (max 6 steps)
+- [x] Log each tool call
 
 **Day 15: Connect the endpoint**
-- [ ] Make `POST /agent/ask` return a real answer
-- [ ] Test: "What's overdue in my building?" and "What does Class C mean?"
+- [x] Make `POST /agent/ask` return an answer through the agent loop
+- [x] Test: "What's overdue in my building?" and "What does Class C mean?"
 
 **Day 16: Spanish**
-- [ ] Test the same questions with `lang=es`
-- [ ] Fix any wording in `prompts/es.md`
+- [x] Test the same questions with `lang=es`
+- [x] Review `prompts/es.md`; no wording changes were needed
 
 **Day 17: Guardrails**
-- [ ] The agent never states a date the tools didn't return
-- [ ] It refuses legal advice and points to legal aid
-- [ ] It uses HPD's class names exactly
+- [x] The agent never states a date the tools didn't return
+- [x] It refuses common legal-advice requests and points to legal aid and 311
+- [x] It uses HPD's class names exactly
 
 **Day 18: Tests**
-- [ ] Mock the LLM and test the tool-calling loop
-- [ ] Test the max-steps limit and errors (missing key, LLM timeout)
+- [x] Mock Gemini and test the tool-calling loop
+- [x] Test the max-steps limit and errors (missing key, Gemini timeout)
 
 **Day 19: Merge**
-- [ ] Update `docs/architecture.md` with the agent flow
-- [ ] PR → merge → delete the branch
+- [x] Update `docs/architecture.md` with the agent flow
+- [x] PR → merge → delete the branch ([PR #4](https://github.com/erickmarcatoma/tenanttrack-nyc/pull/4))
 
 ✅ **Done when:** the agent answers correctly in English and Spanish using only tool data.
 
@@ -170,26 +171,28 @@ Already done on `main`: project scaffold, search page, building report, letter p
 ## Week 5: `feat/chat-ui`
 
 **Day 20: Chat page**
-- [ ] Add a `chat.html` template: message list, input box, send button
-- [ ] Add a route `GET /building/{bin}/chat`
+- [x] Fix the CI accessibility check: install a matching ChromeDriver (`nanasess/setup-chromedriver@v2`) and pass `--chromedriver-path` to axe
+- [x] Add a `chat.html` template: message list, input box, send button
+- [x] Add a route `GET /building/{bin}/chat`
 
 **Day 21: Make it work with HTMX**
-- [ ] Send messages with HTMX and add the reply to the list without a page reload
-- [ ] Show a "thinking…" state while waiting
+- [x] Send messages with HTMX and add the reply to the list without a page reload (also works without JavaScript as a normal form post)
+- [x] Show a "thinking…" state while waiting
+- [x] Show a friendly message (not an error page) when the assistant times out or is unavailable
 
 **Day 22: Chat button**
-- [ ] Add a floating chat button on the report page (bottom right)
-- [ ] Add "Ask about this" on each violation card to open chat with that violation
+- [x] Add a floating chat button on the report page (bottom right)
+- [x] Add "Ask about this" on each violation card to open chat with that violation
 
 **Day 23: Accessibility**
-- [ ] New messages are announced to screen readers (`aria-live`)
-- [ ] Keyboard-only test: open chat, type, send, close
-- [ ] Check contrast and 44px tap targets
+- [x] New messages are announced to screen readers (`aria-live`)
+- [x] Keyboard-only test: open chat, type, send, close (manual)
+- [x] Check contrast and 44px tap targets
 
 **Day 24: Merge**
-- [ ] Add tests for the chat route
-- [ ] Phone test on the live site
-- [ ] PR → merge → delete the branch
+- [x] Add tests for the chat route
+- [x] Phone test on the Vercel preview link for the PR (manual)
+- [x] PR → merge → delete the branch ([PR #5](https://github.com/erickmarcatoma/tenanttrack-nyc/pull/5))
 
 ✅ **Done when:** a tenant can ask a question from the report page on their phone.
 
@@ -199,28 +202,28 @@ Already done on `main`: project scaffold, search page, building report, letter p
 
 **Day 25: Database**
 - [ ] Add a Postgres database in the host and set `DATABASE_URL`
-- [ ] Set up Alembic and create the first migration from `app/db/models.py`
+- [x] Set up Alembic and create the first migration from `app/db/models.py`
 
 **Day 26: Subscribe and unsubscribe**
-- [ ] Build `POST /alerts/subscribe` (email only for now)
-- [ ] Build `GET /alerts/unsubscribe/{token}` so it **deletes** the contact
-- [ ] Add a sign-up form on the report page
+- [x] Build `POST /alerts/subscribe` (email only for now)
+- [x] Build `GET /alerts/unsubscribe/{token}` so it **deletes** the contact
+- [x] Add a sign-up form on the report page
 
 **Day 27: Daily job**
-- [ ] `app/alerts/job.py`: load subscriptions, fetch current status, run `diff()`, save snapshots
+- [x] `app/alerts/job.py`: load subscriptions, fetch current status, run `diff()`, save snapshots
 - [ ] Run it locally against a test building
 
 **Day 28: Send emails**
 - [ ] Pick an email provider and set `SMTP_URL`
-- [ ] Write simple English and Spanish email templates with an unsubscribe link
+- [x] Write simple English and Spanish email templates with an unsubscribe link
 
 **Day 29: Schedule it**
 - [ ] Add secrets to GitHub Actions and run `alerts-cron.yml` manually
 - [ ] Confirm that you receive a real email
 
 **Day 30: Merge**
-- [ ] Add tests for subscribe, unsubscribe deletion, and the job
-- [ ] Update `docs/privacy.md` if anything changed
+- [x] Add tests for subscribe, unsubscribe deletion, and the job
+- [x] Update `docs/privacy.md` if anything changed
 - [ ] PR → merge → delete the branch
 
 ✅ **Done when:** you get an email when a test building's violation changes.
@@ -230,16 +233,16 @@ Already done on `main`: project scaffold, search page, building report, letter p
 ## Week 7: `feat/offline-pwa`
 
 **Day 31: Installable app**
-- [ ] Create app icons (192px and 512px) and add them to `manifest.json`
-- [ ] Check that "Add to Home Screen" works on Android and iPhone
+- [x] Create app icons (192px, 512px, maskable 512px, and a 180px Apple touch icon) and add them to `manifest.json`
+- [ ] Check that "Add to Home Screen" works on Android and iPhone (manual, on the Vercel preview)
 
 **Day 32: Offline**
-- [ ] Recently viewed reports open with no connection
-- [ ] Show a small "You're offline: showing saved data" note
+- [x] Recently viewed reports open with no connection (last 10 saved; `/offline` lists them)
+- [x] Show a small "You're offline: showing saved data" note (with the saved time, English and Spanish)
 
 **Day 33: Performance and merge**
-- [ ] Run Lighthouse (mobile, slow 4G): target ≥ 90 performance and < 3 s for the report
-- [ ] Fix the biggest issues
+- [ ] Run Lighthouse (mobile, slow 4G): target ≥ 90 performance and < 3 s for the report (local run with stubbed data: 100, report LCP 1.4 s; re-run on the Vercel preview)
+- [x] Fix the biggest issues: self-host htmx (no third-party script), gzip responses
 - [ ] PR → merge → delete the branch
 
 ✅ **Done when:** the app installs, opens offline, and scores ≥ 90.
