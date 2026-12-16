@@ -8,6 +8,12 @@ TenantTrack NYC is built to collect as little as possible.
 - **Alert contact only** (an email address), the building ID, and language, when a tenant subscribes to alerts.
 - **Public violation status** for subscribed buildings (violation ID, status, description from NYC Open Data), so the daily job can tell what changed. This is public data and not linked to a person.
 
+## Saved on your device (offline use)
+
+- The app's service worker keeps the last 10 report, letter, and home pages you opened, in your browser only, so they open without a connection. Nothing extra is sent to us.
+- A letter page that includes your name or apartment is never saved.
+- Clearing site data in the browser (or uninstalling the app) removes them.
+
 ## What we never store
 
 - Names, apartment numbers, or letter contents. Letters are drafted in the browser session and the tenant copies them.

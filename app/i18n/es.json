@@ -84,5 +84,12 @@
   "email_view_report": "Vea el informe completo:",
   "email_unsubscribe": "Dejar de recibir estos correos (esto borra su correo electrónico):",
   "email_footer": "TenantTrack NYC usa datos públicos de NYC Open Data. Esto no es asesoría legal.",
-  "email_this_building": "su edificio"
+  "email_this_building": "su edificio",
+  "offline_note": "Sin conexión: se muestran datos guardados.",
+  "offline_saved_at": "Guardado el {date}.",
+  "offline_title": "Sin conexión",
+  "offline_text": "Esta página aún no está guardada en este dispositivo. Los informes que abrió recientemente funcionan sin conexión.",
+  "offline_saved_reports": "Informes guardados",
+  "offline_none_saved": "Aún no hay informes guardados. Abra el informe de un edificio con conexión para guardarlo aquí.",
+  "offline_retry": "Intentar de nuevo"
 }

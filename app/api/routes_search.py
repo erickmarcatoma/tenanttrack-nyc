@@ -25,6 +25,15 @@ def home(request: Request, lang: str = "en", error: bool = False):
     )
 
 
+@router.get("/offline", response_class=HTMLResponse, include_in_schema=False)
+def offline(request: Request, lang: str = "en"):
+    # Saved by the service worker and shown when a page isn't cached and there's no connection.
+    lang = normalize(lang)
+    return templates.TemplateResponse(
+        request, "offline.html", {"lang": lang, "t": translator(lang)}
+    )
+
+
 @router.get("/search")
 async def search(address: str = Query(..., min_length=3, max_length=200), lang: str = "en"):
     lang = normalize(lang)

@@ -5,6 +5,51 @@ if ("serviceWorker" in navigator) {
   });
 }
 
+// Offline note: shown when the page came from the offline cache or the connection drops.
+(function offlineNote() {
+  const root = document.documentElement;
+  const note = document.querySelector(".offline-note");
+  if (note && root.dataset.savedAt) {
+    const saved = new Date(root.dataset.savedAt);
+    if (!Number.isNaN(saved.getTime())) {
+      const when = new Intl.DateTimeFormat(root.lang || "en", {
+        dateStyle: "medium",
+        timeStyle: "short",
+      }).format(saved);
+      note.textContent += " " + note.dataset.savedText.replace("{date}", when);
+    }
+  }
+  const update = () => root.classList.toggle("is-offline", !navigator.onLine);
+  update();
+  window.addEventListener("online", update);
+  window.addEventListener("offline", update);
+})();
+
+// Offline page: list the reports saved on this device.
+(async function savedReports() {
+  const list = document.getElementById("saved-reports");
+  if (!list || !("caches" in window)) return;
+  const names = (await caches.keys()).filter((k) => k.startsWith("tenanttrack-pages-"));
+  const seen = new Set();
+  for (const name of names) {
+    const cache = await caches.open(name);
+    for (const req of (await cache.keys()).reverse()) {
+      const url = new URL(req.url);
+      const match = url.pathname.match(/^\/building\/([^/]+)$/);
+      if (!match || seen.has(url.href)) continue;
+      seen.add(url.href);
+      const link = document.createElement("a");
+      link.href = url.pathname + url.search;
+      link.textContent = url.searchParams.get("address") || `${list.dataset.reportLabel} ${match[1]}`;
+      const item = document.createElement("li");
+      item.appendChild(link);
+      list.appendChild(item);
+    }
+  }
+  const empty = document.getElementById("saved-reports-empty");
+  if (empty) empty.hidden = list.children.length > 0;
+})();
+
 // Copy and download buttons on the letter page.
 document.addEventListener("click", async (event) => {
   const copyBtn = event.target.closest("[data-copy]");
