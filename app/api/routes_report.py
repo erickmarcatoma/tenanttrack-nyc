@@ -257,6 +257,7 @@ def _chat_context(request, lang, bin_, bbl, address, **extra):
         "bbl": bbl,
         "address": address,
         "report_url": report_url(bin_, bbl, address, lang),
+        "letter_url": letter_url(bin_, bbl, address, lang),
         **extra,
     }
 

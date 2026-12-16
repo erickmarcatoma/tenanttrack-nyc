@@ -48,7 +48,7 @@
   "chat_log_label": "Conversation",
   "chat_assistant": "Assistant",
   "chat_you": "You",
-  "chat_welcome": "Hi! I can explain the violations in this building, tell you which repairs are overdue, and help you write a letter to your landlord. What would you like to know?",
+  "chat_welcome": "Hi! I'm your TenantTrack assistant. I can explain this building's violations, tell you which repairs are overdue, and help you write to your landlord. You can ask me questions like:",
   "chat_input_label": "Your question",
   "chat_placeholder": "e.g. What does Class C mean?",
   "chat_send": "Send",
@@ -146,5 +146,16 @@
   "tip_specific": "Be clear and specific about each problem.",
   "tip_numbers": "Keep the violation numbers so your landlord can look them up.",
   "tip_tone": "Keep a polite, professional tone.",
-  "tip_certified": "Keep a copy and send it by certified mail with a return receipt."
+  "tip_certified": "Keep a copy and send it by certified mail with a return receipt.",
+  "chat_intro": "Get answers about this building's violations, repairs, and what to do next.",
+  "chat_building": "Building",
+  "chat_q_meaning": "What do these violations mean?",
+  "chat_q_repair": "What should I do about a repair?",
+  "chat_q_letter": "How can I write a letter?",
+  "chat_q_urgent": "Which violations are most urgent?",
+  "chat_ai_note": "Answers are AI-generated and may contain mistakes. Not legal advice.",
+  "chat_tips_heading": "Helpful tips",
+  "chat_tip_specific": "Be specific, for example: “What does Class C mean?”",
+  "chat_tip_topics": "You can ask about repairs, violations, deadlines, or your building's status.",
+  "chat_tip_report": "For the full list, see the building report."
 }
