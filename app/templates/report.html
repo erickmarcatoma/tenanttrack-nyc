@@ -1,20 +1,38 @@
 {% extends "base.html" %}
 {% block title %}{{ address or t('report_title') }} · {{ t('app_name') }}{% endblock %}
-{% block main_attrs %} class="has-fab"{% endblock %}
+{% block main_attrs %} class="report has-fab"{% endblock %}
 {% block content %}
-<p class="eyebrow">{{ t('report_title') }}</p>
-<h1>{{ address or (t('building') ~ ' ' ~ bin) }}</h1>
+<p class="back-link"><a href="/?lang={{ lang }}">← {{ t('back_to_search') }}</a></p>
+
+<div class="report-head">
+  <img class="report-illustration" src="/static/img/building.svg" alt="" width="200" height="150">
+  <div>
+    <p class="eyebrow">{{ t('report_title') }}</p>
+    <h1>{{ address or (t('building') ~ ' ' ~ bin) }}</h1>
+    <p class="details">BIN: {{ bin }}{% if borough %} · {{ t('borough') }}: {{ borough }}{% endif %}</p>
+  </div>
+</div>
 
 {% if overdue %}
 <section class="summary summary-overdue" aria-labelledby="summary-heading">
-  <h2 id="summary-heading">{{ summary }}</h2>
-  <p>{{ t('summary_overdue_text') }}</p>
-  <a class="button" href="{{ letter_url }}">{{ t('what_can_i_do') }}</a>
+  <svg class="summary-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 7v6M12 16.5v.5" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+  <div class="summary-body">
+    <h2 id="summary-heading">{{ summary }}</h2>
+    <p>{{ t('summary_overdue_text') }}</p>
+    <details class="explainer">
+      <summary>{{ t('what_does_this_mean') }}</summary>
+      <p>{{ t('overdue_explainer') }}</p>
+    </details>
+    <a class="button" href="{{ letter_url }}">{{ t('what_can_i_do') }}</a>
+  </div>
 </section>
 {% else %}
 <section class="summary summary-ok" aria-labelledby="summary-heading">
-  <h2 id="summary-heading">{{ t('summary_none') }}</h2>
-  <p>{{ t('summary_none_text') }}</p>
+  <svg class="summary-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="m7.5 12.5 3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+  <div class="summary-body">
+    <h2 id="summary-heading">{{ t('summary_none') }}</h2>
+    <p>{{ t('summary_none_text') }}</p>
+  </div>
 </section>
 {% endif %}
 
@@ -22,54 +40,105 @@
 <section aria-labelledby="glance-heading">
   <h2 id="glance-heading" class="visually-hidden">{{ t('at_a_glance') }}</h2>
   <ul class="tiles">
-    {% for key in ('overdue', 'due_soon', 'on_time') %}
-    <li class="tile tile-{{ key }}"><span class="tile-n">{{ counts.get(key, 0) }}</span> <span class="tile-label">{{ t('status_' ~ key) }}</span></li>
-    {% endfor %}
+    <li class="tile tile-overdue">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3.5 17.3a1.8 1.8 0 0 0 2.5 2.5l5.8-5.8a4 4 0 0 0 5.2-5.4l-2.4 2.4-2.3-.4-.4-2.3z" fill="currentColor"/></svg>
+      <span><span class="tile-n">{{ counts.get('overdue', 0) }}</span> <span class="tile-label">{{ t('status_overdue') }}</span></span>
+    </li>
+    <li class="tile tile-due_soon">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/></svg>
+      <span><span class="tile-n">{{ counts.get('due_soon', 0) }}</span> <span class="tile-label">{{ t('status_due_soon') }}</span></span>
+    </li>
+    <li class="tile tile-on_time">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="m7.5 12.5 3 3 6-6.5" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span><span class="tile-n">{{ counts.get('on_time', 0) }}</span> <span class="tile-label">{{ t('status_on_time') }}</span></span>
+    </li>
   </ul>
 </section>
 {% endif %}
 
+{# Open on wide screens, collapsed on phones (app.js opens [data-open-wide] when there is room). #}
+<details class="panel" data-open-wide>
+  <summary>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 21V5l7-2v18M11 9l9 3v9M2 21h20M7 8v1M7 12v1M7 16v1M15 14v1M15 17v1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h2>{{ t('building_info') }}</h2>
+  </summary>
+  <dl class="info-grid">
+    {% if address %}<div><dt>{{ t('address') }}</dt><dd>{{ address }}</dd></div>{% endif %}
+    {% if borough %}<div><dt>{{ t('borough') }}</dt><dd>{{ borough }}</dd></div>{% endif %}
+    <div><dt>BIN</dt><dd>{{ bin }}</dd></div>
+    {% if bbl %}<div><dt>BBL</dt><dd>{{ bbl }}</dd></div>{% endif %}
+  </dl>
+</details>
+
 <section aria-labelledby="violations-heading">
-  <h2 id="violations-heading">{{ t('open_violations') }} ({{ total }})</h2>
   {% if total > 1 %}
-  <nav class="filters" aria-label="{{ t('filter_label') }}">
-    {% for f in filters %}
-    <a class="chip" href="{{ f.url }}#violations-heading"{% if f.key == status_filter %} aria-current="true"{% endif %}>
-      {{ t('filter_all') if f.key == 'all' else t('status_' ~ f.key) }} <span class="chip-n">{{ f.count }}</span>
-    </a>
-    {% endfor %}
-  </nav>
+  <div class="list-controls">
+    <nav class="filters" aria-label="{{ t('filter_label') }}">
+      {% for f in filters %}
+      <a class="chip" href="{{ f.url }}#violations-heading"{% if f.key == status_filter %} aria-current="true"{% endif %}>
+        {{ t('filter_all') if f.key == 'all' else t('status_' ~ f.key) }} <span class="chip-n">{{ f.count }}</span>
+      </a>
+      {% endfor %}
+    </nav>
+    <form class="sort-form" action="/building/{{ bin }}" method="get">
+      {% if bbl %}<input type="hidden" name="bbl" value="{{ bbl }}">{% endif %}
+      {% if address %}<input type="hidden" name="address" value="{{ address }}">{% endif %}
+      <input type="hidden" name="lang" value="{{ lang }}">
+      {% if status_filter != 'all' %}<input type="hidden" name="status" value="{{ status_filter }}">{% endif %}
+      <label for="sort">{{ t('sort_label') }}</label>
+      <select id="sort" name="sort" data-autosubmit>
+        <option value="urgent"{% if sort == 'urgent' %} selected{% endif %}>{{ t('sort_urgent') }}</option>
+        <option value="recent"{% if sort == 'recent' %} selected{% endif %}>{{ t('sort_recent') }}</option>
+      </select>
+      <button type="submit" class="secondary small js-hide">{{ t('sort_apply') }}</button>
+    </form>
+  </div>
   {% endif %}
+
+  <h2 id="violations-heading" class="icon-heading">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.2L3.5 17.3a1.8 1.8 0 0 0 2.5 2.5l5.8-5.8a4 4 0 0 0 5.2-5.4l-2.4 2.4-2.3-.4-.4-2.3z" fill="currentColor"/></svg>
+    {{ t('open_violations') }} ({{ total }})
+  </h2>
   {% if rows %}
-  {% if shown_total > rows|length %}<p class="details">{{ t('showing_n_of').replace('{n}', rows|length|string).replace('{total}', shown_total|string) }}</p>{% endif %}
   <ul class="cards">
     {% for r in rows %}
     {% set st = r.eval.status %}
     <li class="card status-{{ st }}">
-      <div class="card-top">
-        <p class="desc" id="v-{{ r.v.violation_id }}">{{ r.v.description }}</p>
-        {% if st != 'unknown' %}<span class="badge">{{ t('status_' ~ st) }}</span>{% endif %}
+      <div class="card-main">
+        <div class="card-top">
+          <p class="desc" id="v-{{ r.v.violation_id }}">{{ r.v.description }}</p>
+          {% if st != 'unknown' %}<span class="badge">{{ t('status_' ~ st) }}</span>{% endif %}
+        </div>
+        <p class="details">
+          {% if r.v.apartment %}{{ t('apt') }} {{ r.v.apartment }} · {% endif %}{{ t('class') }} {{ r.v.violation_class|upper }} ({{ r.class_label }})
+          {% if r.v.issued_date %} · {{ t('reported') }} {{ r.v.issued_date|fdate(lang) }}{% endif %}
+        </p>
+        {% if r.eval.deadline %}
+        <p class="details{% if st == 'overdue' %} late{% endif %}">
+          {{ t('correct_by') }} {{ r.eval.deadline|fdate(lang) }}
+          {% if st == 'overdue' %} · <strong>{{ t('days_overdue').replace('{n}', r.eval.days_overdue|string) }}</strong>{% endif %}
+        </p>
+        {% endif %}
       </div>
-      <p class="details">
-        {{ t('class') }} {{ r.v.violation_class }} · {{ r.class_label }}
-        {% if r.v.apartment %} · {{ t('apt') }} {{ r.v.apartment }}{% endif %}
-      </p>
-      {% if r.eval.deadline %}
-      <p class="details">
-        {{ t('correct_by') }} {{ r.eval.deadline|fdate(lang) }}
-        {% if st == 'overdue' %} · <strong>{{ t('days_overdue').replace('{n}', r.eval.days_overdue|string) }}</strong>{% endif %}
-      </p>
-      {% endif %}
       <div class="card-actions">
-        <a class="button secondary small" href="{{ r.chat_url }}" aria-describedby="v-{{ r.v.violation_id }}">{{ t('ask_about_this') }}</a>
-        <a class="button secondary small" href="{{ r.letter_url }}" aria-describedby="v-{{ r.v.violation_id }}">{{ t('letter_short') }}</a>
+        <a class="button secondary small" href="{{ r.chat_url }}" aria-describedby="v-{{ r.v.violation_id }}">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4z" fill="currentColor"/></svg>
+          {{ t('ask_about_this') }}
+        </a>
+        <a class="button secondary small" href="{{ r.letter_url }}" aria-describedby="v-{{ r.v.violation_id }}">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m4 20 1-4L16 5l3 3L8 19zM14 7l3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+          {{ t('letter_short') }}
+        </a>
       </div>
     </li>
     {% endfor %}
   </ul>
-  {% if shown_total > rows|length %}
-  <p><a class="button secondary" href="{{ show_all_url }}">{{ t('show_all').replace('{n}', shown_total|string) }}</a></p>
-  {% endif %}
+  <div class="list-footer">
+    <p class="details">{{ t('showing_n_of').replace('{n}', rows|length|string).replace('{total}', shown_total|string) }}</p>
+    {% if shown_total > rows|length %}
+    <a class="button secondary small" href="{{ show_all_url }}">{{ t('show_all').replace('{n}', shown_total|string) }} →</a>
+    {% endif %}
+  </div>
   {% elif total %}
   <p>{{ t('no_violations_filtered') }}</p>
   {% else %}
@@ -77,8 +146,11 @@
   {% endif %}
 </section>
 
-<section aria-labelledby="complaints-heading">
-  <h2 id="complaints-heading">{{ t('complaints_311') }} ({{ complaints|length }})</h2>
+<details class="panel" data-open-wide>
+  <summary>
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 5h16v11H9l-5 4zM8 9h8M8 12h5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h2 id="complaints-heading">{{ t('complaints_311') }} ({{ complaints|length }})</h2>
+  </summary>
   {% if complaints %}
   <ul class="list">
     {% for c in complaints %}
@@ -91,22 +163,34 @@
   {% else %}
   <p>{{ t('no_complaints') }}</p>
   {% endif %}
-</section>
+</details>
 
 {% if alerts_enabled %}
 <section class="alerts-signup" aria-labelledby="alerts-heading">
-  <h2 id="alerts-heading">{{ t('alerts_heading') }}</h2>
-  <p>{{ t('alerts_text') }}</p>
+  <div class="alerts-intro">
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6h18v12H3zM3 7l9 6 9-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
+    <div>
+      <h2 id="alerts-heading">{{ t('alerts_heading') }}</h2>
+      <p>{{ t('alerts_text') }}</p>
+    </div>
+  </div>
   <form class="alerts-form" action="/alerts/subscribe" method="post">
     <input type="hidden" name="bin" value="{{ bin }}">
     <input type="hidden" name="lang" value="{{ lang }}">
     <input type="hidden" name="report_url" value="{{ report_url }}">
     <label for="alert-email">{{ t('alerts_email_label') }}</label>
-    <input id="alert-email" name="email" type="email" required maxlength="255" autocomplete="email" inputmode="email">
-    <button type="submit">{{ t('alerts_subscribe') }}</button>
+    <div class="inline-field">
+      <input id="alert-email" name="email" type="email" required maxlength="255" autocomplete="email" inputmode="email">
+      <button type="submit">{{ t('alerts_subscribe') }}</button>
+    </div>
   </form>
 </section>
 {% endif %}
+
+<p class="note">
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="currentColor"/><path d="M12 11v6M12 7.5v.5" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/></svg>
+  <span><strong>{{ t('note') }}</strong> {{ t('disclaimer') }}</span>
+</p>
 
 <a class="chat-fab" href="{{ chat_url }}">
   <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
@@ -114,9 +198,5 @@
   </svg>
   <span class="fab-label">{{ t('ask_assistant') }}</span>
 </a>
-
-<details class="ids">
-  <summary>{{ t('building_ids') }}</summary>
-  <p>BIN {{ bin }}{% if bbl %} · BBL {{ bbl }}{% endif %}</p>
-</details>
 {% endblock %}
+{% block footer_text %}{% endblock %}

@@ -115,5 +115,17 @@
   "showing_n_of": "Mostrando {n} de {total}",
   "show_all": "Ver las {n}",
   "no_violations_filtered": "No hay violaciones con este estado.",
-  "letter_short": "Escribir carta"
+  "letter_short": "Escribir carta",
+  "back_to_search": "Volver a la búsqueda",
+  "borough": "Condado",
+  "address": "Dirección",
+  "building_info": "Información del edificio",
+  "what_does_this_mean": "¿Qué significa esto?",
+  "overdue_explainer": "Cada violación de HPD tiene un plazo legal para corregirla según su clase: 30 días para las peligrosas (Clase B), 90 días para las no peligrosas (Clase A) y 24 horas para la mayoría de las inmediatamente peligrosas (Clase C; algunas, como moho o pintura con plomo, tienen de 14 a 21 días). Vencida significa que el plazo pasó y HPD todavía la tiene abierta.",
+  "sort_label": "Ordenar por",
+  "sort_urgent": "Más urgente",
+  "sort_recent": "Más reciente",
+  "sort_apply": "Ordenar",
+  "reported": "Reportada",
+  "note": "Nota:"
 }
